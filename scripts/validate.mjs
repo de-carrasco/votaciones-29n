@@ -14,6 +14,7 @@ for (const q of preguntas) {
   if (!areaIds.has(q.area)) errors.push(`${q.id}: unknown area ${q.area}`);
   if (q.eje !== null && !(q.eje in ejes)) errors.push(`${q.id}: unknown axis ${q.eje}`);
   if (![1, -1].includes(q.signo)) errors.push(`${q.id}: signo must be 1 or -1`);
+  for (const f of ['explicacion', 'afavor', 'encontra']) if (!q[f]) errors.push(`${q.id}: missing ${f}`);
 }
 
 const partidos = {};

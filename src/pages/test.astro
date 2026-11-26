@@ -2,9 +2,33 @@
 import Base from '../layouts/Base.astro';
 import { preguntas, escala } from '../lib/data';
 import { u } from '../lib/paths';
+const nRapido = preguntas.filter((q) => q.rapido).length;
+const nTotal = preguntas.length;
 ---
 <Base title="Test" active="test">
-  <section id="quiz" class="quiz">
+  <section id="modes" class="modes" hidden>
+    <div class="wrap narrow">
+      <span class="eyebrow"><span class="dot"></span> Elige tu test</span>
+      <h1 class="modes-title">¿Cuánto tiempo tienes?</h1>
+      <p class="muted">Los dos usan las mismas preguntas y el mismo cálculo. El completo afina más tu resultado; si haces primero el rápido, el completo aprovecha tus respuestas.</p>
+      <div class="grid g2 mode-cards">
+        <a class="card card-hover mode" href="?modo=rapido">
+          <span class="mode-tag">Rápido</span>
+          <b class="mode-n">{nRapido} preguntas</b>
+          <span class="muted">~{Math.round(nRapido * 10 / 60)} minutos · lo esencial de cada eje</span>
+          <span class="btn btn-sm">Empezar →</span>
+        </a>
+        <a class="card card-hover mode featured" href="?modo=completo">
+          <span class="mode-tag">Completo · recomendado</span>
+          <b class="mode-n">{nTotal} preguntas</b>
+          <span class="muted">~{Math.round(nTotal * 10 / 60)} minutos · los {preguntas.length} temas, resultado más preciso</span>
+          <span class="btn btn-primary btn-sm">Empezar →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="quiz" hidden>
     <div class="wrap narrow">
       <div class="q-top">
         <span class="chip" id="q-area"><span class="sw"></span><span></span></span>
@@ -14,10 +38,15 @@ import { u } from '../lib/paths';
 
       <article class="card q-card" id="q-card" aria-live="polite">
         <h1 class="q-text" id="q-text"></h1>
-        <details class="ctx">
-          <summary>¿Qué dicen los partidos?</summary>
-          <p id="q-ctx" class="muted small"></p>
-        </details>
+        <button type="button" class="explain-btn" id="explain" aria-expanded="false" aria-controls="explain-box"><span class="ib">i</span> Explicación de la pregunta</button>
+        <div class="explain" id="explain-box" hidden>
+          <p id="q-exp"></p>
+          <div class="pc">
+            <div class="pro"><h4>Argumentos a favor</h4><p id="q-pro"></p></div>
+            <div class="con"><h4>Argumentos en contra</h4><p id="q-con"></p></div>
+          </div>
+          <p class="parties"><b>Qué dicen los partidos:</b> <span id="q-ctx"></span></p>
+        </div>
 
         <div class="answers" role="group" aria-label="Tu respuesta">
           {escala.slice().reverse().map((e, i) => (
@@ -36,7 +65,7 @@ import { u } from '../lib/paths';
         </div>
       </article>
       <div class="finish-row"><button type="button" class="btn btn-sm" id="finish" hidden>Ver mi resultado ya →</button></div>
-      <p class="tiny faint hint">Atajos: teclas <kbd>1</kbd>–<kbd>5</kbd> para responder, <kbd>I</kbd> importante, <kbd>S</kbd> saltar, <kbd>←</kbd> atrás.</p>
+      <p class="tiny faint hint">Atajos: teclas <kbd>1</kbd>–<kbd>5</kbd> para responder, <kbd>I</kbd> importante, <kbd>S</kbd> saltar, <kbd>E</kbd> explicación, <kbd>←</kbd> atrás.</p>
     </div>
   </section>
 
@@ -58,6 +87,7 @@ import { u } from '../lib/paths';
             <button class="btn btn-ghost btn-sm" id="restart" type="button">Empezar de nuevo</button>
           </div>
           <p class="tiny faint" id="r-answered"></p>
+          <div id="r-more"></div>
         </div>
       </div>
 
@@ -92,7 +122,18 @@ import { u } from '../lib/paths';
   import { u } from '../lib/paths';
   import type { Partido, Respuestas } from '../lib/types';
 
-  const KEY = 'brujula29n:v1';
+  type Modo = 'rapido' | 'completo';
+  const params = new URLSearchParams(location.search);
+  let modo: Modo = 'completo';
+  let QS = preguntas;
+  const keyOf = (m: Modo) => `brujula29n:${m}`;
+  let KEY = keyOf(modo);
+  function setModo(m: Modo) {
+    modo = m;
+    QS = m === 'rapido' ? preguntas.filter((q) => q.rapido) : preguntas;
+    KEY = keyOf(m);
+    buildProgress();
+  }
   const areaById = Object.fromEntries(areas.map((a) => [a.id, a]));
   const qById = Object.fromEntries(preguntas.map((q) => [q.id, q]));
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -104,7 +145,7 @@ import { u } from '../lib/paths';
   // ---------- persistence & share encoding ----------
   const CODES = 'abcde';
   function encode(r: Respuestas): string {
-    return preguntas.map((q) => {
+    return modo[0] + '.' + QS.map((q) => {
       const a = r[q.id];
       if (!a) return '_';
       const c = a.v === null ? 's' : CODES[a.v + 2];
@@ -112,9 +153,9 @@ import { u } from '../lib/paths';
     }).join('');
   }
   function decode(s: string): Respuestas | null {
-    if (s.length !== preguntas.length || !/^[a-esA-ES_]+$/.test(s)) return null;
+    if (s.length !== QS.length || !/^[a-esA-ES_]+$/.test(s)) return null;
     const r: Respuestas = {};
-    preguntas.forEach((q, i) => {
+    QS.forEach((q, i) => {
       const ch = s[i];
       if (ch === '_') return;
       const lo = ch.toLowerCase();
@@ -127,35 +168,48 @@ import { u } from '../lib/paths';
   }
   function load() {
     try {
-      const raw = localStorage.getItem(KEY);
+      let raw = localStorage.getItem(KEY);
+      // The full test reuses the answers given in the quick one.
+      if (!raw && modo === 'completo') {
+        const q = localStorage.getItem(keyOf('rapido'));
+        if (q) { answers = JSON.parse(q).answers ?? {}; idx = Math.max(0, QS.findIndex((x) => !answers[x.id])); return; }
+      }
       if (!raw) return;
       const d = JSON.parse(raw);
       answers = d.answers ?? {};
-      idx = Math.min(d.idx ?? 0, preguntas.length - 1);
+      idx = Math.min(d.idx ?? 0, QS.length - 1);
     } catch { /* ignore */ }
   }
 
   // ---------- quiz ----------
   const progress = $('#progress');
-  progress.innerHTML = preguntas.map((q) => `<i style="--c:${areaById[q.area].color}"></i>`).join('');
-  const segs = Array.from(progress.children) as HTMLElement[];
+  let segs: HTMLElement[] = [];
+  function buildProgress() {
+    progress.style.gridTemplateColumns = `repeat(${QS.length}, 1fr)`;
+    progress.innerHTML = QS.map((q) => `<i style="--c:${areaById[q.area].color}"></i>`).join('');
+    segs = Array.from(progress.children) as HTMLElement[];
+    segs.forEach((sg, i) => sg.addEventListener('click', () => { idx = i; save(); render(); }));
+  }
   const ansBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.ans'));
   const starBtn = $<HTMLButtonElement>('#star');
 
   function render() {
-    const q = preguntas[idx];
+    const q = QS[idx];
     const area = areaById[q.area];
     const a = answers[q.id];
     const chip = $('#q-area');
     (chip.children[0] as HTMLElement).style.background = area.color;
     chip.children[1].textContent = area.nombre;
-    $('#q-count').textContent = `${idx + 1} / ${preguntas.length}`;
+    $('#q-count').textContent = `${idx + 1} / ${QS.length}`;
     const card = $('#q-card');
     card.style.setProperty('--ac', area.color);
     card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
     $('#q-text').textContent = q.texto;
     $('#q-ctx').textContent = q.contexto;
-    (card.querySelector('details') as HTMLDetailsElement).open = false;
+    $('#q-exp').textContent = q.explicacion ?? '';
+    $('#q-pro').textContent = q.afavor ?? '';
+    $('#q-con').textContent = q.encontra ?? '';
+    setExplain(false);
     ansBtns.forEach((b) => b.classList.toggle('sel', !!a && a.v !== null && Number(b.dataset.v) === a.v));
     const imp = a ? a.w > 1 : pendingImp.has(q.id);
     starBtn.classList.toggle('on', imp);
@@ -164,14 +218,14 @@ import { u } from '../lib/paths';
     $<HTMLButtonElement>('#prev').disabled = idx === 0;
     $('#finish').hidden = Object.values(answers).filter((x) => x.v !== null).length < 12;
     segs.forEach((s, i) => {
-      const qa = answers[preguntas[i].id];
+      const qa = answers[QS[i].id];
       s.className = (i === idx ? 'cur ' : '') + (qa ? (qa.v === null ? 'skip' : 'done') : '');
     });
   }
 
   function answer(v: number | null) {
     if (busy) return;
-    const q = preguntas[idx];
+    const q = QS[idx];
     const w = answers[q.id]?.w ?? (pendingImp.has(q.id) ? 2 : 1);
     pendingImp.delete(q.id);
     answers[q.id] = { v, w };
@@ -179,7 +233,7 @@ import { u } from '../lib/paths';
     busy = true;
     setTimeout(() => {
       busy = false;
-      if (idx < preguntas.length - 1) { idx++; save(); render(); }
+      if (idx < QS.length - 1) { idx++; save(); render(); }
       else showResults();
     }, v === null ? 0 : 170);
   }
@@ -194,7 +248,7 @@ import { u } from '../lib/paths';
   $('#skip').addEventListener('click', () => answer(null));
   $('#prev').addEventListener('click', () => { if (idx > 0) { idx--; save(); render(); } });
   starBtn.addEventListener('click', () => {
-    const q = preguntas[idx];
+    const q = QS[idx];
     // Importance can be set before answering: it is kept in `pendingImp` until the answer arrives.
     const a = answers[q.id];
     if (a) a.w = a.w > 1 ? 1 : 2;
@@ -202,7 +256,6 @@ import { u } from '../lib/paths';
     else pendingImp.add(q.id);
     save(); render();
   });
-  segs.forEach((s, i) => s.addEventListener('click', () => { idx = i; save(); render(); }));
 
   document.addEventListener('keydown', (e) => {
     if ($('#quiz').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -210,8 +263,17 @@ import { u } from '../lib/paths';
     if (k >= '1' && k <= '5') { ansBtns[5 - Number(k)].click(); }
     else if (k === 's') answer(null);
     else if (k === 'i') starBtn.click();
+    else if (k === 'e') $('#explain').click();
     else if (e.key === 'ArrowLeft') $('#prev').click();
   });
+
+  const explainBtn = $<HTMLButtonElement>('#explain');
+  function setExplain(open: boolean) {
+    $('#explain-box').hidden = !open;
+    explainBtn.setAttribute('aria-expanded', String(open));
+    explainBtn.classList.toggle('on', open);
+  }
+  explainBtn.addEventListener('click', () => setExplain($('#explain-box').hidden));
 
   // ---------- results ----------
   const pct = (n: number) => `${Math.round(n)}%`;
@@ -258,7 +320,7 @@ import { u } from '../lib/paths';
     if (answered < 5) { alert('Responde al menos 5 preguntas para obtener un resultado.'); return; }
     $('#quiz').hidden = true;
     $('#results').hidden = false;
-    history.replaceState(null, '', `#r=${encode(answers)}`);
+    history.replaceState(null, '', `${location.pathname}?modo=${modo}#r=${encode(answers)}`);
     window.scrollTo({ top: 0 });
 
     // Profile + compass
@@ -266,7 +328,10 @@ import { u } from '../lib/paths';
     const cu = nombreCuadrante(uc);
     $('#r-title').innerHTML = `Eres <span class="grad-text">${cu.titulo}</span>`;
     $('#r-text').textContent = cu.texto;
-    $('#r-answered').textContent = `Has respondido ${answered} de ${preguntas.length} preguntas.`;
+    $('#r-answered').textContent = `Test ${modo === 'rapido' ? 'rápido' : 'completo'}: has respondido ${answered} de ${QS.length} preguntas.`;
+    $('#r-more').innerHTML = modo === 'rapido'
+      ? `<div class="callout more"><p>¿Quieres afinar? El <b>test completo</b> tiene ${preguntas.length} preguntas y aprovecha las que ya has respondido.</p><a class="btn btn-sm" href="?modo=completo">Seguir con el completo →</a></div>`
+      : '';
     $('#r-axes').innerHTML =
       axisBar('Economía', 'Izquierda', 'Derecha', uc.eco) +
       axisBar('Sociedad', 'Progresista', 'Conservador', uc.soc) +
@@ -356,18 +421,26 @@ import { u } from '../lib/paths';
     try { await navigator.clipboard.writeText(url); $('#share').textContent = '¡Enlace copiado!'; }
     catch { prompt('Copia este enlace:', url); }
   });
-  $('#review').addEventListener('click', () => { idx = 0; $('#results').hidden = true; $('#quiz').hidden = false; render(); window.scrollTo({ top: 0 }); });
+  $('#review').addEventListener('click', () => { idx = 0; $('#modes').hidden = true; $('#results').hidden = true; $('#quiz').hidden = false; render(); window.scrollTo({ top: 0 }); });
   $('#restart').addEventListener('click', () => {
     if (!confirm('¿Borrar tus respuestas y empezar de nuevo?')) return;
-    answers = {}; idx = 0; save(); history.replaceState(null, '', location.pathname);
+    answers = {}; idx = 0; save(); history.replaceState(null, '', `${location.pathname}?modo=${modo}`);
     $('#results').hidden = true; $('#quiz').hidden = false; render(); window.scrollTo({ top: 0 });
   });
 
   // init
-  const m = location.hash.match(/^#r=([A-Za-z_]+)$/);
-  const shared = m ? decode(m[1]) : null;
-  if (shared) { answers = shared; save(); render(); showResults(); }
-  else { load(); render(); }
+  const m = location.hash.match(/^#r=([rc])\.([A-Za-z_]+)$/);
+  const pm = params.get('modo');
+  if (m) {
+    setModo(m[1] === 'r' ? 'rapido' : 'completo');
+    const shared = decode(m[2]);
+    if (shared) { answers = shared; save(); render(); showResults(); }
+    else { load(); render(); $('#quiz').hidden = false; }
+  } else if (pm === 'rapido' || pm === 'completo') {
+    setModo(pm); load(); render(); $('#quiz').hidden = false;
+  } else {
+    $('#modes').hidden = false;
+  }
 </script>
 
 <style is:global>
@@ -383,6 +456,31 @@ import { u } from '../lib/paths';
   .q-card.enter { animation: qin .45s cubic-bezier(.2,.8,.2,1); }
   @keyframes qin { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
   .q-text { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 600; line-height: 1.25; margin-bottom: 18px; min-height: 2.5em; }
+  .modes { padding-top: 40px; }
+  .modes-title { font-size: clamp(2rem, 5vw, 3rem); margin-top: 16px; }
+  .mode-cards { margin-top: 26px; }
+  .mode { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+  .mode .btn { align-self: flex-start; margin-top: 8px; }
+  .mode-tag { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .mode-n { font-family: var(--display); font-size: 2rem; line-height: 1.1; }
+  .mode.featured { border-color: rgba(255,92,138,.45); background: linear-gradient(140deg, rgba(139,108,255,.14), rgba(255,92,138,.1)); }
+  .explain-btn { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s; }
+  .explain-btn:hover, .explain-btn.on { background: var(--surface-2); border-color: var(--ac, var(--accent)); }
+  .explain-btn .ib { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ac, var(--accent)); color: #0b1020; font-family: var(--display); font-style: italic; font-weight: 800; font-size: .8rem; }
+  .explain { margin: -4px 0 22px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.04); border-left: 3px solid var(--ac, var(--accent)); animation: qin .3s ease; }
+  .explain p { margin: 0 0 12px; font-size: .95rem; }
+  .explain .pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .explain .pc { grid-template-columns: 1fr; } }
+  .explain .pc > div { padding: 10px 12px; border-radius: 10px; }
+  .explain .pro { background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.22); }
+  .explain .con { background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.22); }
+  .explain h4 { margin: 0 0 4px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  .explain .pro h4 { color: #6ee7b7; } .explain .con h4 { color: #fca5a5; }
+  .explain .pc p { margin: 0; font-size: .88rem; color: #d5dbea; }
+  .explain .parties { margin: 0; font-size: .86rem; color: var(--muted); }
+  .explain .parties b { color: var(--text); }
+  .callout.more { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 8px; }
+  .callout.more p { margin: 0; }
   .ctx { margin-bottom: 22px; }
   .ctx summary { cursor: pointer; color: var(--muted); font-size: .9rem; font-weight: 600; list-style: none; display: inline-flex; gap: 6px; align-items: center; }
   .ctx summary::before { content: 'i'; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-strong); font-size: .7rem; font-style: italic; font-family: var(--display); }

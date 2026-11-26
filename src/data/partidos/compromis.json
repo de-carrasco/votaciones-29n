@@ -35,12 +35,6 @@
     "servicios": [
       "La concertada, subsidiaria de la pública."
     ],
-    "valenciana": [
-      "Reformar la financiación autonómica para acabar con la infrafinanciación valenciana.",
-      "Condonar la deuda histórica de la Generalitat (78 % de su deuda).",
-      "Trasvases solo como medida excepcional, con acuerdo entre cuencas y respeto a caudales ecológicos.",
-      "Acelerar el Corredor Mediterráneo; reparar a las víctimas de la DANA."
-    ],
     "energia": [
       "Mantener el calendario de cierre nuclear.",
       "Prohibir vuelos cortos con alternativa en tren."
@@ -60,6 +54,12 @@
     ],
     "animales": [
       "Derogar la ley 18/2013 que protege la tauromaquia como patrimonio; incluir a los perros de caza en la ley de bienestar animal."
+    ],
+    "territorio": [
+      "Reformar la financiación autonómica para acabar con la infrafinanciación valenciana.",
+      "Condonar la deuda histórica de la Generalitat (78 % de su deuda).",
+      "Trasvases solo como medida excepcional, con acuerdo entre cuencas y respeto a caudales ecológicos.",
+      "Acelerar el Corredor Mediterráneo; reparar a las víctimas de la DANA."
     ]
   },
   "posiciones": {
@@ -97,7 +97,27 @@
     "q32": -2,
     "q33": null,
     "q34": null,
-    "q35": 1
+    "q35": 1,
+    "q36": -2,
+    "q37": -1,
+    "q38": 1,
+    "q39": -1,
+    "q40": null,
+    "q41": 1,
+    "q42": -2,
+    "q43": 2,
+    "q44": -2,
+    "q45": -2,
+    "q46": null,
+    "q47": -2,
+    "q48": -2,
+    "q49": -2,
+    "q50": 2,
+    "q51": 2,
+    "q52": -2,
+    "q53": 1,
+    "q54": null,
+    "q55": null
   },
   "fuentes": [
     {

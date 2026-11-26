@@ -11,6 +11,7 @@ const puntos = partidos
   .map(({ p, c }) => ({ x: c.eco!, y: c.soc!, label: p.siglas, color: p.color, tenue: p.confianza !== 'alta', href: u(`partidos/${p.slug}/`) }));
 const svg = compassSVG(puntos, 460);
 const minutos = Math.round((preguntas.length * 10) / 60);
+const nRapido = preguntas.filter((q) => q.rapido).length;
 const principales = partidos.filter((p) => (provinciasDe[p.slug]?.length ?? 0) >= 20);
 const analizados = partidos.filter(conDatos).length;
 ---
@@ -20,10 +21,10 @@ const analizados = partidos.filter(conDatos).length;
       <div class="hero-copy reveal">
         <span class="eyebrow"><span class="dot"></span> Generales · {eleccion.fechaTexto}</span>
         <h1>¿Qué partido <span class="grad-text">piensa como tú</span>?</h1>
-        <p class="lead">Responde {preguntas.length} afirmaciones sobre {areas.length} ámbitos y descubre tu cuadrante ideológico, tu afinidad con los partidos y cuáles de ellos <strong>se presentan en tu provincia</strong>.</p>
+        <p class="lead">Responde {nRapido} o {preguntas.length} afirmaciones sobre {areas.length} ámbitos y descubre tu cuadrante ideológico, tu afinidad con los partidos y cuáles de ellos <strong>se presentan en tu provincia</strong>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href={u('test/')}>Empezar el test <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href={u('partidos/')}>Ver partidos y programas</a>
+          <a class="btn btn-primary" href={u('test/?modo=completo')}>Test completo · {preguntas.length} preguntas <span aria-hidden="true">→</span></a>
+          <a class="btn" href={u('test/?modo=rapido')}>Test rápido · {nRapido}</a>
         </div>
         <div class="stats">
           <div><b>{preguntas.length}</b><span>preguntas</span></div>
@@ -74,7 +75,7 @@ const analizados = partidos.filter(conDatos).length;
     <div class="wrap">
       <div class="card final">
         <div>
-          <h2>¿Listo? Son unos {minutos} minutos.</h2>
+          <h2>¿Listo? Elige test rápido o completo.</h2>
           <p class="muted">Tus respuestas se quedan en tu navegador. Nadie las guarda ni las envía.</p>
         </div>
         <a class="btn btn-primary" href={u('test/')}>Empezar ahora →</a>

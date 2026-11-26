@@ -8,6 +8,10 @@ export interface Pregunta {
   signo: 1 | -1;
   texto: string;
   contexto: string;
+  explicacion?: string;
+  afavor?: string;
+  encontra?: string;
+  rapido?: boolean;
 }
 
 export interface Area { id: string; nombre: string; color: string }

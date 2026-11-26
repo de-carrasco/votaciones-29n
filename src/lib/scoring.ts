@@ -120,19 +120,20 @@ export function compassSVG(puntos: PuntoCompass[], size = 520): string {
       { x: p.cx + 13, y: p.cy - 10, anchor: 'start', b: { x1: p.cx + 12, y1: p.cy - 22, x2: p.cx + 12 + w, y2: p.cy - 7 } },
       { x: p.cx - 13, y: p.cy + 18, anchor: 'end', b: { x1: p.cx - 12 - w, y1: p.cy + 6, x2: p.cx - 12, y2: p.cy + 21 } },
     ].filter((c) => c.b.x1 >= 2 && c.b.x2 <= size - 2 && c.b.y1 >= 2 && c.b.y2 <= size - 2);
-    const c = cands.find((c) => !hit(c.b)) ?? cands[0];
-    boxes.push(c.b);
-    labels.set(p, c);
+    // No free spot: leave the label out (the name shows on hover) instead of overlapping.
+    const c = cands.find((c) => !hit(c.b));
+    if (c) { boxes.push(c.b); labels.set(p, c); }
   }
   for (const p of [...pts].sort((a, b) => Number(!!a.usuario) - Number(!!b.usuario))) {
     const x = p.cx, y = p.cy;
     if (p.usuario) {
       s += `<g class="user"><circle cx="${x}" cy="${y}" r="26" fill="url(#ug)" class="pulse"/><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#0b1020" stroke-width="3"/><text x="${x}" y="${y - 20}" class="ulabel">TÚ</text></g>`;
     } else {
-      const l = labels.get(p)!;
+      const l = labels.get(p);
       const op = p.tenue ? ' opacity=".6"' : '';
-      const dot = `<g class="pt"${op}><circle cx="${x}" cy="${y}" r="8.5" fill="${p.color}" stroke="rgba(255,255,255,.85)" stroke-width="2"/><text x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" class="plabel">${p.label}</text></g>`;
-      s += p.href ? `<a href="${p.href}"><title>${p.label}</title>${dot}</a>` : dot;
+      const txt = l ? `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" class="plabel">${p.label}</text>` : '';
+      const dot = `<g class="pt"${op}><title>${p.label}</title><circle cx="${x}" cy="${y}" r="8.5" fill="${p.color}" stroke="rgba(255,255,255,.85)" stroke-width="2"/>${txt}</g>`;
+      s += p.href ? `<a href="${p.href}">${dot}</a>` : dot;
     }
   }
   return s + '</svg>';
