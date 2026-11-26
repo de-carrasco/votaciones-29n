@@ -1,0 +1,28 @@
+{
+  "slug": "d21",
+  "nombre": "Democracia para el Siglo 21",
+  "siglas": "D21",
+  "color": "#0ea5e9",
+  "candidato": "Miriam González Durántez",
+  "ideologia": "Centro · liberal",
+  "ambito": "estatal",
+  "confianza": "sin-datos",
+  "descripcion": "Coalición de Democracia 21, Ciudadanos y UCIN. Solo se presenta en Madrid y Barcelona.",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": null
+  },
+  "areas": {},
+  "posiciones": {},
+  "fuentes": [
+    {
+      "titulo": "Política Electoral · Generales 2026",
+      "url": "https://www.politicaelectoral.com/en/espana/generales-2026/nacional"
+    },
+    {
+      "titulo": "DobleLectura · Candidaturas por provincia (BOE 3-nov-2026)",
+      "url": "https://doblelectura.es/elecciones-generales-2026"
+    }
+  ]
+}

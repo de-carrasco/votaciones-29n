@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { partidos, provinciasDe, provincias, conDatos } from '../../lib/data';
+import { u } from '../../lib/paths';
+
+const conf = { alta: 'Programa analizado', media: 'Información parcial', baja: 'Información limitada', 'sin-datos': 'Sin analizar' } as const;
+const n = (s: string) => provinciasDe[s]?.length ?? 0;
+const where = (s: string) => {
+  const ps = provinciasDe[s] ?? [];
+  if (ps.length === provincias.length) return 'Las 52 circunscripciones';
+  if (ps.length > 8) return `${ps.length} provincias`;
+  return ps.map((p) => p.nombre).join(', ');
+};
+const grupos = [
+  { t: 'Partidos estatales', d: 'Analizados en el test y presentes en varias comunidades.', ps: partidos.filter((p) => conDatos(p) && p.ambito === 'estatal') },
+  { t: 'Partidos autonómicos', d: 'Analizados en el test; se presentan solo en su comunidad.', ps: partidos.filter((p) => conDatos(p) && p.ambito === 'autonomico') },
+  { t: 'Otras candidaturas', d: 'Proclamadas por el BOE pero sin programa analizado: aparecen en tu provincia, pero no entran en el cálculo de afinidad.', ps: partidos.filter((p) => !conDatos(p)) },
+];
+---
+<Base title="Partidos" active="partidos" description="Todos los partidos que se presentan a las generales del 29N, sus programas y en qué provincias concurren.">
+  <section>
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span> Base de datos de programas</span>
+      <h1 style="margin-top:16px">Partidos y <span class="grad-text">programas</span></h1>
+      <p class="muted" style="max-width:720px">{partidos.length} partidos y coaliciones con candidatura al Congreso. Para cada uno: resumen del programa por ámbitos, su posición en cada pregunta del test, dónde se presenta y las fuentes.</p>
+
+      {grupos.map((g) => (
+        <div class="grupo">
+          <h2>{g.t} <span class="count">{g.ps.length}</span></h2>
+          <p class="muted">{g.d}</p>
+          <div class="grid g3">
+            {g.ps.map((p) => (
+              <a class="card card-hover pcard" href={u(`partidos/${p.slug}/`)} style={`--pc:${p.color}`}>
+                <div class="pc-head">
+                  <span class="logo">{p.siglas.slice(0, 4)}</span>
+                  <span class={`conf conf-${p.confianza}`}>{conf[p.confianza]}</span>
+                </div>
+                <h3>{p.nombre}</h3>
+                <p class="faint small">{p.ideologia}</p>
+                {p.candidato && <p class="small muted">Candidato/a: {p.candidato}</p>}
+                <p class="small where"><span class="pin">◉</span> {where(p.slug)}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grupo { margin-top: 44px; }
+  .count { font-family: var(--font); font-size: .9rem; font-weight: 700; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; vertical-align: middle; }
+  .pcard { text-decoration: none; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .pcard::after { content: ''; position: absolute; inset: auto -40px -60px auto; width: 160px; height: 160px; border-radius: 50%; background: var(--pc); opacity: .16; filter: blur(30px); }
+  .pcard h3 { margin: 14px 0 4px; }
+  .pcard p { margin: 0 0 6px; }
+  .where { margin-top: auto !important; padding-top: 8px; color: #cbd5e1; }
+  .pin { color: var(--pc); }
+  .pc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .logo { display: inline-grid; place-items: center; min-width: 50px; height: 50px; padding: 0 8px; border-radius: 14px; background: var(--pc); font-weight: 900; font-size: .8rem; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+  .conf { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+  .conf-alta { color: #6ee7b7; border-color: rgba(110,231,183,.4); }
+  .conf-media { color: #fcd34d; border-color: rgba(252,211,77,.4); }
+  .conf-baja, .conf-sin-datos { color: #fca5a5; border-color: rgba(252,165,165,.4); }
+</style>

@@ -1,0 +1,82 @@
+{
+  "slug": "pnv",
+  "nombre": "Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco",
+  "siglas": "PNV",
+  "color": "#2e8b3c",
+  "candidato": "Maribel Vaquero",
+  "ideologia": "Centro · nacionalista vasco",
+  "ambito": "autonomico",
+  "confianza": "alta",
+  "descripcion": "Nacionalismo vasco de centro. Programa de 43 páginas con transferencias (régimen económico de la Seguridad Social), rebajas eléctricas y la Y vasca. Descarta facilitar un gobierno que dependa de Vox.",
+  "programa": {
+    "titulo": "Programa Elecciones Generales 2026",
+    "medidas": null,
+    "paginas": 43
+  },
+  "areas": {
+    "economia": [
+      "Impuesto Especial sobre la Electricidad al 0,5 % permanente; reforma del IVA de productos esenciales."
+    ],
+    "pensiones": [
+      "Sin penalización a la jubilación anticipada con 40 años cotizados; transferir la gestión económica de la Seguridad Social."
+    ],
+    "territorio": [
+      "Más autogobierno; consulta en Treviño sobre su incorporación a Euskadi.",
+      "Terminar la Y vasca con calendario verificable."
+    ],
+    "justicia": [
+      "Rechaza la prisión permanente revisable."
+    ]
+  },
+  "posiciones": {
+    "q01": 1,
+    "q02": -1,
+    "q03": null,
+    "q04": -1,
+    "q05": null,
+    "q06": null,
+    "q07": 1,
+    "q08": null,
+    "q09": 1,
+    "q10": 1,
+    "q11": 1,
+    "q12": null,
+    "q13": null,
+    "q14": 1,
+    "q15": -2,
+    "q16": null,
+    "q17": 1,
+    "q18": -2,
+    "q19": -1,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": null,
+    "q24": 1,
+    "q25": null,
+    "q26": null,
+    "q27": -1,
+    "q28": null,
+    "q29": null,
+    "q30": 1,
+    "q31": null,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Política Real · Programa del PNV",
+      "url": "https://politicareal.org/elecciones-29n/programas/pnv/"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    },
+    {
+      "titulo": "ele29n.es · Posiciones de los partidos",
+      "url": "https://ele29n.es/partidos/"
+    }
+  ]
+}

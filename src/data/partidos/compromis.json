@@ -1,0 +1,117 @@
+{
+  "slug": "compromis",
+  "nombre": "Compromís: Front Valencià",
+  "siglas": "COMPROMÍS",
+  "color": "#f28c00",
+  "candidato": "Joan Baldoví (referente)",
+  "ideologia": "Izquierda valencianista · ecologista",
+  "descripcion": "Coalición Compromís-EUPV-Podem-ERPV: en la Comunitat Valenciana agrupa a Compromís, Esquerra Unida, Podemos y ERPV, y va asociada al Frente Amplio. Programa de 64 páginas en valenciano con foco en financiación valenciana, vivienda, jornada de 32 horas y reparación de la DANA.",
+  "confianza": "alta",
+  "programa": {
+    "titulo": "Programa electoral 29N Compromís-Front Valencià",
+    "medidas": "30 ejes",
+    "paginas": 64
+  },
+  "areas": {
+    "economia": [
+      "Deflactar el IRPF para rentas inferiores a 30.000 €.",
+      "Tributación progresiva al patrimonio (tasa Zucman) y gravar en el IRPF las viviendas vacías.",
+      "Eliminar progresivamente el sistema de módulos."
+    ],
+    "trabajo": [
+      "Semana laboral de cuatro días (32 horas) sin pérdida salarial.",
+      "SMI por ley al 60 % del salario medio."
+    ],
+    "vivienda": [
+      "Alquiler indefinido como régimen ordinario y control efectivo de precios.",
+      "Regular alquileres de temporada y de habitaciones; perseguir algoritmos que fijen precios.",
+      "Exenciones de ITP y deducción estatal en el IRPF para jóvenes inquilinos (rentas hasta 33.000 €)."
+    ],
+    "pensiones": [
+      "Jubilación ordinaria a los 65 años; pensiones no contributivas hasta 800 €.",
+      "Suprimir la desgravación fiscal a los planes de pensiones privados.",
+      "Suprimir el copago farmacéutico de pensionistas."
+    ],
+    "servicios": [
+      "La concertada, subsidiaria de la pública."
+    ],
+    "valenciana": [
+      "Reformar la financiación autonómica para acabar con la infrafinanciación valenciana.",
+      "Condonar la deuda histórica de la Generalitat (78 % de su deuda).",
+      "Trasvases solo como medida excepcional, con acuerdo entre cuencas y respeto a caudales ecológicos.",
+      "Acelerar el Corredor Mediterráneo; reparar a las víctimas de la DANA."
+    ],
+    "energia": [
+      "Mantener el calendario de cierre nuclear.",
+      "Prohibir vuelos cortos con alternativa en tren."
+    ],
+    "derechos": [
+      "Blindar los derechos LGTBIQ+ y el matrimonio igualitario."
+    ],
+    "inmigracion": [
+      "Regularizar y dar derechos a quien vive aquí."
+    ],
+    "justicia": [
+      "Derogar la «ley mordaza»; justicia orientada a la reinserción."
+    ],
+    "exterior": [
+      "Sustituir el marco de la OTAN y reducir gasto militar.",
+      "Embargo de armas a Israel."
+    ],
+    "animales": [
+      "Derogar la ley 18/2013 que protege la tauromaquia como patrimonio; incluir a los perros de caza en la ley de bienestar animal."
+    ]
+  },
+  "posiciones": {
+    "q01": -1,
+    "q02": 2,
+    "q03": null,
+    "q04": 2,
+    "q05": 2,
+    "q06": 2,
+    "q07": -1,
+    "q08": 1,
+    "q09": -1,
+    "q10": -2,
+    "q11": 2,
+    "q12": 1,
+    "q13": -1,
+    "q14": 2,
+    "q15": -2,
+    "q16": -1,
+    "q17": 1,
+    "q18": -2,
+    "q19": -2,
+    "q20": -1,
+    "q21": 2,
+    "q22": -2,
+    "q23": 2,
+    "q24": 2,
+    "q25": 2,
+    "q26": 1,
+    "q27": -2,
+    "q28": 2,
+    "q29": -1,
+    "q30": -2,
+    "q31": 2,
+    "q32": -2,
+    "q33": null,
+    "q34": null,
+    "q35": 1
+  },
+  "fuentes": [
+    {
+      "titulo": "Programa Compromís-Front Valencià (PDF)",
+      "url": "https://frontvalencia.org/programa-compromis-front-valencia.pdf"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    },
+    {
+      "titulo": "compromis.net",
+      "url": "https://compromis.net/"
+    }
+  ],
+  "ambito": "autonomico"
+}

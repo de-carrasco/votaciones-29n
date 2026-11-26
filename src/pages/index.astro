@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { areas, eleccion, partidos, preguntas, provincias, provinciasDe, conDatos, totalCandidaturas } from '../lib/data';
+import { compassPartido, compassSVG } from '../lib/scoring';
+import { u } from '../lib/paths';
+
+const puntos = partidos
+  .filter((p) => conDatos(p) && p.ambito === 'estatal')
+  .map((p) => ({ p, c: compassPartido(preguntas, p) }))
+  .filter(({ c }) => c.eco !== null && c.soc !== null)
+  .map(({ p, c }) => ({ x: c.eco!, y: c.soc!, label: p.siglas, color: p.color, tenue: p.confianza !== 'alta', href: u(`partidos/${p.slug}/`) }));
+const svg = compassSVG(puntos, 460);
+const minutos = Math.round((preguntas.length * 10) / 60);
+const principales = partidos.filter((p) => (provinciasDe[p.slug]?.length ?? 0) >= 20);
+const analizados = partidos.filter(conDatos).length;
+---
+<Base active="inicio">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="dot"></span> Generales · {eleccion.fechaTexto}</span>
+        <h1>¿Qué partido <span class="grad-text">piensa como tú</span>?</h1>
+        <p class="lead">Responde {preguntas.length} afirmaciones sobre {areas.length} ámbitos y descubre tu cuadrante ideológico, tu afinidad con los partidos y cuáles de ellos <strong>se presentan en tu provincia</strong>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={u('test/')}>Empezar el test <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href={u('partidos/')}>Ver partidos y programas</a>
+        </div>
+        <div class="stats">
+          <div><b>{preguntas.length}</b><span>preguntas</span></div>
+          <div><b>{analizados}</b><span>programas analizados</span></div>
+          <div><b id="countdown">—</b><span>para votar</span></div>
+        </div>
+      </div>
+      <div class="hero-art card reveal" style="animation-delay:.15s">
+        <div set:html={svg} />
+        <p class="tiny faint center">Posición estimada de los partidos estatales según sus programas. Pulsa un punto para ver su ficha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Cómo funciona</h2>
+      <div class="grid g3 steps">
+        <div class="card"><span class="num">1</span><h3>Responde</h3><p class="muted">Di si estás de acuerdo con cada afirmación. Marca con ★ los temas que más te importan: pesan el doble.</p></div>
+        <div class="card"><span class="num">2</span><h3>Descubre tu cuadrante</h3><p class="muted">Te situamos en dos ejes, económico (izquierda–derecha) y social (progresista–conservador), y en un tercero territorial.</p></div>
+        <div class="card"><span class="num">3</span><h3>Compara</h3><p class="muted">Ves tu afinidad con todos los partidos y, si eliges tu provincia, solo con las listas que encontrarás en tu papeleta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Quién se presenta</h2>
+      <p class="muted">{totalCandidaturas} candidaturas al Congreso en las {provincias.length} circunscripciones, de {partidos.length} partidos y coaliciones. Estos son los que se presentan en más provincias:</p>
+      <div class="presence card">
+        {principales.map((p) => {
+          const n = provinciasDe[p.slug].length;
+          return (
+            <a class="pres-row" href={u(`partidos/${p.slug}/`)}>
+              <span class="sw" style={`background:${p.color}`}></span>
+              <span class="nm">{p.nombre}</span>
+              <span class="pbar"><i style={`width:${(n / provincias.length) * 100}%;background:${p.color}`}></i></span>
+              <span class="n">{n === provincias.length ? 'Las 52' : `${n} / 52`}</span>
+            </a>
+          );
+        })}
+      </div>
+      <p class="small muted">Y además partidos autonómicos y locales: ERC, Junts, PNV, EH Bildu, BNG, Coalición Canaria, Adelante Andalucía, Compromís, Teruel Existe, Soria ¡Ya!… <a href={u('partidos/')}>Ver todos →</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="card final">
+        <div>
+          <h2>¿Listo? Son unos {minutos} minutos.</h2>
+          <p class="muted">Tus respuestas se quedan en tu navegador. Nadie las guarda ni las envía.</p>
+        </div>
+        <a class="btn btn-primary" href={u('test/')}>Empezar ahora →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ fecha: eleccion.fecha }}>
+  const el = document.getElementById('countdown');
+  const target = new Date(fecha + 'T09:00:00+01:00');
+  const diff = target.getTime() - Date.now();
+  const d = Math.ceil(diff / 86400000);
+  if (el) el.textContent = diff <= 0 ? (diff > -12 * 3600000 ? '¡Hoy!' : 'Ya votado') : d === 1 ? '1 día' : `${d} días`;
+</script>
+
+<style>
+  .hero { padding: 56px 0 24px; }
+  .hero-in { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center; }
+  @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; } }
+  .hero h1 { margin-top: 18px; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 560px; }
+  .lead strong { color: var(--text); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 30px; }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; }
+  .stats div { display: flex; flex-direction: column; }
+  .stats b { font-size: 1.6rem; font-family: var(--display); font-weight: 650; }
+  .stats span { color: var(--faint); font-size: 0.82rem; text-transform: uppercase; letter-spacing: .08em; }
+  .hero-art { padding: 14px 14px 6px; }
+  .center { text-align: center; }
+  .steps .num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--grad); font-weight: 800; margin-bottom: 14px; }
+  .presence { display: grid; gap: 4px; padding: 14px; margin: 16px 0 14px; }
+  .pres-row { display: grid; grid-template-columns: 12px minmax(0, 1.3fr) minmax(0, 1fr) 64px; gap: 14px; align-items: center; padding: 9px 10px; border-radius: 10px; text-decoration: none; transition: background .2s; }
+  .pres-row:hover { background: var(--surface-2); }
+  .pres-row .sw { width: 12px; height: 12px; border-radius: 4px; }
+  .pres-row .nm { font-weight: 600; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pbar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .pbar i { display: block; height: 100%; border-radius: inherit; }
+  .pres-row .n { text-align: right; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) { .pres-row { grid-template-columns: 12px 1fr 56px; } .pbar { display: none; } }
+  .small a { color: var(--text); }
+  .final { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 34px; background: linear-gradient(120deg, rgba(139,108,255,.16), rgba(255,92,138,.12), rgba(255,179,71,.10)); }
+  .final h2 { margin-bottom: 6px; }
+  .final p { margin: 0; }
+</style>

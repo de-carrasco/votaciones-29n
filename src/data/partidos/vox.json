@@ -1,0 +1,117 @@
+{
+  "slug": "vox",
+  "nombre": "Vox",
+  "siglas": "VOX",
+  "color": "#5fb526",
+  "candidato": "Santiago Abascal",
+  "ideologia": "Derecha radical · nacional-conservador",
+  "descripcion": "Tercera fuerza en las encuestas. Programa «Es sentido común» de 115 medidas en 13 bloques, con la inmigración y la «prioridad nacional» como ejes, fuertes rebajas fiscales y recentralización.",
+  "confianza": "alta",
+  "programa": {
+    "titulo": "Es sentido común",
+    "medidas": "115 medidas",
+    "paginas": null
+  },
+  "areas": {
+    "economia": [
+      "IRPF de dos tramos (15 % hasta 70.000 € y 25 % desde ahí), 22.000 € exentos y −4 puntos por hijo.",
+      "IVA general del 21 % al 18 %; Sociedades del 25 % al 15 %.",
+      "Suprimir Patrimonio, Sucesiones, Donaciones y plusvalía municipal.",
+      "Cuota cero de autónomos por debajo del SMI; derogar tres normas por cada una aprobada."
+    ],
+    "vivienda": [
+      "Derogar la Ley de Vivienda; reforma de la Ley del Suelo.",
+      "IVA 0 % en la primera vivienda nueva para familias españolas; 100 % de bonificación del ITP en segunda mano.",
+      "Fiscalidad disuasoria para compradores no comunitarios y operaciones especulativas.",
+      "Desalojo de okupas en menos de 24 horas; prohibir arrendar a inmigrantes irregulares."
+    ],
+    "pensiones": [
+      "Sistema mixto de reparto y capitalización (modelo sueco); exención del ahorro privado para la jubilación.",
+      "El Estado financia la cotización de quien cuide a sus hijos."
+    ],
+    "servicios": [
+      "Tarjeta sanitaria única; plan contra listas de espera con colaboración público-privada.",
+      "Excluir de la sanidad ordinaria a extranjeros en situación irregular salvo urgencias.",
+      "Derogar la LOMLOE; EVAU única y reválidas; enseñanza garantizada en español; móviles prohibidos en clase."
+    ],
+    "inmigracion": [
+      "Suprimir el arraigo y prohibir regularizaciones masivas.",
+      "Plan de «remigración» y deportación de irregulares y de delincuentes graves.",
+      "«Prioridad nacional»: preferencia de españoles en vivienda pública, ayudas y prestaciones; IMV solo para españoles.",
+      "Gravamen sobre las remesas al extranjero."
+    ],
+    "territorio": [
+      "Recuperar para el Estado competencias como educación y sanidad.",
+      "Ilegalizar partidos que atenten contra la unidad de España; derogar la amnistía."
+    ],
+    "energia": [
+      "Derogar el calendario de cierre nuclear y estudiar nuevas centrales.",
+      "Rechazo al Pacto Verde y la Agenda 2030; eliminar zonas de bajas emisiones.",
+      "Plan nacional del agua; rechazo al acuerdo UE-Mercosur."
+    ],
+    "derechos": [
+      "Plan nacional de natalidad y educación 0-3 gratuita.",
+      "Protección de la vida desde la concepción; revisión de las leyes de violencia de género."
+    ],
+    "justicia": [
+      "Recuperar el delito de sedición; ampliar la prisión permanente revisable; bajar la edad penal.",
+      "Jueces eligen a los 12 vocales judiciales del CGPJ."
+    ],
+    "instituciones": [
+      "Derogar la Ley de Memoria Democrática; reformar RTVE.",
+      "Defender y difundir la tauromaquia."
+    ]
+  },
+  "posiciones": {
+    "q01": 2,
+    "q02": -2,
+    "q03": -1,
+    "q04": -1,
+    "q05": -1,
+    "q06": -2,
+    "q07": 2,
+    "q08": 1,
+    "q09": 2,
+    "q10": 2,
+    "q11": null,
+    "q12": -1,
+    "q13": 2,
+    "q14": -2,
+    "q15": 2,
+    "q16": 2,
+    "q17": -2,
+    "q18": 2,
+    "q19": 2,
+    "q20": 2,
+    "q21": -1,
+    "q22": 2,
+    "q23": -2,
+    "q24": -2,
+    "q25": -2,
+    "q26": -2,
+    "q27": 2,
+    "q28": -2,
+    "q29": 2,
+    "q30": 2,
+    "q31": -2,
+    "q32": 0,
+    "q33": -2,
+    "q34": 2,
+    "q35": -2
+  },
+  "fuentes": [
+    {
+      "titulo": "Articulo14 · Programa de Vox para el 29N",
+      "url": "https://www.articulo14.es/politica/programa-electoral-de-vox-para-las-elecciones-del-29n-propuestas-sobre-vivienda-inmigracion-sanidad-y-pensiones-20261116.html"
+    },
+    {
+      "titulo": "Demócrata · Programa de Vox (con PDF)",
+      "url": "https://www.democrata.es/elecciones-generales-espana/programa-electoral-vox-2026-propuestas-pdf/"
+    },
+    {
+      "titulo": "DatosClaros · Comparador de programas 29N",
+      "url": "https://www.datosclaros.es/comparador-de-programas-29n/"
+    }
+  ],
+  "ambito": "estatal"
+}

@@ -1,0 +1,2020 @@
+{
+ "fuente": "Candidaturas al Congreso admitidas (BOE de 3 de noviembre de 2026), vía doblelectura.es y El Debate.",
+ "notas": [
+  "Castellón y Valencia: candidaturas tomadas de El Debate (BOE 3-nov-2026)."
+ ],
+ "provincias": [
+  {
+   "id": "a-coruna",
+   "nombre": "A Coruña",
+   "comunidad": "Galicia",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSdeG-PSOE"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTG (Partido Comunista dos Traballadores da Galiza)"
+    },
+    {
+     "partido": "bng"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Ampla"
+    }
+   ]
+  },
+  {
+   "id": "alava",
+   "nombre": "Álava",
+   "comunidad": "País Vasco",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSE-EE (PSOE)"
+    },
+    {
+     "partido": "bildu"
+    },
+    {
+     "partido": "pnv"
+    },
+    {
+     "partido": "escanos-blanco"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTE/ELAK"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Zabala"
+    },
+    {
+     "partido": "feministas"
+    },
+    {
+     "partido": "mundo-justo"
+    }
+   ]
+  },
+  {
+   "id": "albacete",
+   "nombre": "Albacete",
+   "comunidad": "Castilla-La Mancha",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "alicante",
+   "nombre": "Alicante",
+   "comunidad": "Comunitat Valenciana",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "autonomos"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "compromis"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pp"
+    }
+   ]
+  },
+  {
+   "id": "almeria",
+   "nombre": "Almería",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "escanos-blanco"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    }
+   ]
+  },
+  {
+   "id": "asturias",
+   "nombre": "Asturias",
+   "comunidad": "Asturias",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "puede"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Ampliu por Asturies"
+    }
+   ]
+  },
+  {
+   "id": "avila",
+   "nombre": "Ávila",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "pdsje"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "badajoz",
+   "nombre": "Badajoz",
+   "comunidad": "Extremadura",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "nex"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "podemos"
+    }
+   ]
+  },
+  {
+   "id": "baleares",
+   "nombre": "Baleares",
+   "comunidad": "Illes Balears",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe",
+     "nombre": "PSIB-PSOE"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Ara Més-Front Ampli"
+    }
+   ]
+  },
+  {
+   "id": "barcelona",
+   "nombre": "Barcelona",
+   "comunidad": "Cataluña",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSC-PSOE"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Comuns-Front Ampli"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "d21"
+    },
+    {
+     "partido": "junts"
+    },
+    {
+     "partido": "erc"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTC (Partit Comunista dels Treballadors de Catalunya)"
+    },
+    {
+     "partido": "alhora"
+    }
+   ]
+  },
+  {
+   "id": "bizkaia",
+   "nombre": "Bizkaia",
+   "comunidad": "País Vasco",
+   "listas": [
+    {
+     "partido": "pnv"
+    },
+    {
+     "partido": "psoe",
+     "nombre": "PSE-EE (PSOE)"
+    },
+    {
+     "partido": "bildu"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTE/ELAK"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Zabala"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "mundo-justo"
+    }
+   ]
+  },
+  {
+   "id": "burgos",
+   "nombre": "Burgos",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "caceres",
+   "nombre": "Cáceres",
+   "comunidad": "Extremadura",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "nex"
+    }
+   ]
+  },
+  {
+   "id": "cadiz",
+   "nombre": "Cádiz",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pp"
+    }
+   ]
+  },
+  {
+   "id": "cantabria",
+   "nombre": "Cantabria",
+   "comunidad": "Cantabria",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "castellon",
+   "nombre": "Castellón",
+   "comunidad": "Comunitat Valenciana",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "compromis"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "autonomos"
+    }
+   ]
+  },
+  {
+   "id": "ceuta",
+   "nombre": "Ceuta",
+   "comunidad": "Ceuta",
+   "listas": [
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    }
+   ]
+  },
+  {
+   "id": "ciudad-real",
+   "nombre": "Ciudad Real",
+   "comunidad": "Castilla-La Mancha",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "cordoba",
+   "nombre": "Córdoba",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "escanos-blanco"
+    }
+   ]
+  },
+  {
+   "id": "cuenca",
+   "nombre": "Cuenca",
+   "comunidad": "Castilla-La Mancha",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "gipuzkoa",
+   "nombre": "Gipuzkoa",
+   "comunidad": "País Vasco",
+   "listas": [
+    {
+     "partido": "bildu"
+    },
+    {
+     "partido": "psoe",
+     "nombre": "PSE-EE (PSOE)"
+    },
+    {
+     "partido": "pnv"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "escanos-blanco"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTE/ELAK"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Zabala"
+    }
+   ]
+  },
+  {
+   "id": "girona",
+   "nombre": "Girona",
+   "comunidad": "Cataluña",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSC-PSOE"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "junts"
+    },
+    {
+     "partido": "erc"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Comuns-Front Ampli"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTC (Partit Comunista dels Treballadors de Catalunya)"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "alhora"
+    },
+    {
+     "partido": "pp"
+    }
+   ]
+  },
+  {
+   "id": "granada",
+   "nombre": "Granada",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    }
+   ]
+  },
+  {
+   "id": "guadalajara",
+   "nombre": "Guadalajara",
+   "comunidad": "Castilla-La Mancha",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "fe-jons"
+    }
+   ]
+  },
+  {
+   "id": "huelva",
+   "nombre": "Huelva",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "podemos"
+    }
+   ]
+  },
+  {
+   "id": "huesca",
+   "nombre": "Huesca",
+   "comunidad": "Aragón",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Chunta Aragonesista-Frente Amplio Aragón"
+    },
+    {
+     "partido": "fia"
+    }
+   ]
+  },
+  {
+   "id": "jaen",
+   "nombre": "Jaén",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    }
+   ]
+  },
+  {
+   "id": "la-rioja",
+   "nombre": "La Rioja",
+   "comunidad": "La Rioja",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "escanos-blanco"
+    },
+    {
+     "partido": "pacma"
+    }
+   ]
+  },
+  {
+   "id": "las-palmas",
+   "nombre": "Las Palmas",
+   "comunidad": "Canarias",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "liberacion-canaria"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "drago"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "cc"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "upc"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pcpc"
+    },
+    {
+     "partido": "escanos-blanco"
+    }
+   ]
+  },
+  {
+   "id": "leon",
+   "nombre": "León",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "alantre"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "prepal"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "escanos-blanco"
+    }
+   ]
+  },
+  {
+   "id": "lleida",
+   "nombre": "Lleida",
+   "comunidad": "Cataluña",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSC-PSOE"
+    },
+    {
+     "partido": "junts"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "erc"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Comuns-Front Ampli"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTC (Partit Comunista dels Treballadors de Catalunya)"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "alhora"
+    }
+   ]
+  },
+  {
+   "id": "lugo",
+   "nombre": "Lugo",
+   "comunidad": "Galicia",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSdeG-PSOE"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "bng"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Ampla"
+    },
+    {
+     "partido": "salf"
+    }
+   ]
+  },
+  {
+   "id": "madrid",
+   "nombre": "Madrid",
+   "comunidad": "Comunidad de Madrid",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "d21"
+    },
+    {
+     "partido": "partido-humanista"
+    },
+    {
+     "partido": "iustitia-europa"
+    }
+   ]
+  },
+  {
+   "id": "malaga",
+   "nombre": "Málaga",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "adelante-andalucia"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "melilla",
+   "nombre": "Melilla",
+   "comunidad": "Melilla",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pp"
+    }
+   ]
+  },
+  {
+   "id": "murcia",
+   "nombre": "Murcia",
+   "comunidad": "Región de Murcia",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "tercera-edad"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "escanos-blanco"
+    }
+   ]
+  },
+  {
+   "id": "navarra",
+   "nombre": "Navarra",
+   "comunidad": "Navarra",
+   "listas": [
+    {
+     "partido": "bildu"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe",
+     "nombre": "PSN-PSOE"
+    },
+    {
+     "partido": "eguzkilore"
+    },
+    {
+     "partido": "geroa-bai"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pp",
+     "nombre": "UPN-PP (Unión del Pueblo Navarro en coalición con el PP)"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Zabala"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pcte"
+    }
+   ]
+  },
+  {
+   "id": "ourense",
+   "nombre": "Ourense",
+   "comunidad": "Galicia",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSdeG-PSOE"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTG (Partido Comunista dos Traballadores da Galiza)"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "bng"
+    },
+    {
+     "partido": "mundo-justo",
+     "nombre": "Por un Mundo Máis Xusto"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Ampla"
+    }
+   ]
+  },
+  {
+   "id": "palencia",
+   "nombre": "Palencia",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "escanos-blanco"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "pontevedra",
+   "nombre": "Pontevedra",
+   "comunidad": "Galicia",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTG (Partido Comunista dos Traballadores da Galiza)"
+    },
+    {
+     "partido": "psoe",
+     "nombre": "PSdeG-PSOE"
+    },
+    {
+     "partido": "escanos-blanco",
+     "nombre": "Escanos en Branco"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio-Fronte Ampla"
+    },
+    {
+     "partido": "bng"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "podemos"
+    }
+   ]
+  },
+  {
+   "id": "salamanca",
+   "nombre": "Salamanca",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "prepal"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "santa-cruz-de-tenerife",
+   "nombre": "Santa Cruz de Tenerife",
+   "comunidad": "Canarias",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "cc"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "drago"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "upc"
+    },
+    {
+     "partido": "liberacion-canaria"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "autonomos"
+    }
+   ]
+  },
+  {
+   "id": "segovia",
+   "nombre": "Segovia",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "pp"
+    }
+   ]
+  },
+  {
+   "id": "sevilla",
+   "nombre": "Sevilla",
+   "comunidad": "Andalucía",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Frente Amplio Andaluz"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "adelante-andalucia"
+    }
+   ]
+  },
+  {
+   "id": "soria",
+   "nombre": "Soria",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "soria-ya"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "escanos-blanco"
+    },
+    {
+     "partido": "podemos"
+    }
+   ]
+  },
+  {
+   "id": "tarragona",
+   "nombre": "Tarragona",
+   "comunidad": "Cataluña",
+   "listas": [
+    {
+     "partido": "psoe",
+     "nombre": "PSC-PSOE"
+    },
+    {
+     "partido": "erc"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "junts"
+    },
+    {
+     "partido": "pcte",
+     "nombre": "PCTC (Partit Comunista dels Treballadors de Catalunya)"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Comuns-Front Ampli"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "convergents"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "alhora"
+    }
+   ]
+  },
+  {
+   "id": "teruel",
+   "nombre": "Teruel",
+   "comunidad": "Aragón",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "teruel-existe"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "podemos"
+    }
+   ]
+  },
+  {
+   "id": "toledo",
+   "nombre": "Toledo",
+   "comunidad": "Castilla-La Mancha",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "pcte"
+    }
+   ]
+  },
+  {
+   "id": "valencia",
+   "nombre": "Valencia",
+   "comunidad": "Comunitat Valenciana",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "compromis"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "agenda-valenciana"
+    },
+    {
+     "partido": "valencia-unida"
+    },
+    {
+     "partido": "renacer"
+    }
+   ]
+  },
+  {
+   "id": "valladolid",
+   "nombre": "Valladolid",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "pancal"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "pacma"
+    },
+    {
+     "partido": "fe-jons"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio"
+    },
+    {
+     "partido": "escanos-blanco"
+    }
+   ]
+  },
+  {
+   "id": "zamora",
+   "nombre": "Zamora",
+   "comunidad": "Castilla y León",
+   "listas": [
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "prepal"
+    },
+    {
+     "partido": "salf"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "frente-amplio"
+    }
+   ]
+  },
+  {
+   "id": "zaragoza",
+   "nombre": "Zaragoza",
+   "comunidad": "Aragón",
+   "listas": [
+    {
+     "partido": "frente-obrero"
+    },
+    {
+     "partido": "psoe"
+    },
+    {
+     "partido": "pcte"
+    },
+    {
+     "partido": "mundo-justo"
+    },
+    {
+     "partido": "vox"
+    },
+    {
+     "partido": "podemos"
+    },
+    {
+     "partido": "fia"
+    },
+    {
+     "partido": "pp"
+    },
+    {
+     "partido": "frente-amplio",
+     "nombre": "Chunta Aragonesista-Frente Amplio Aragón"
+    },
+    {
+     "partido": "salf"
+    }
+   ]
+  }
+ ]
+}

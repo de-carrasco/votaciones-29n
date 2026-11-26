@@ -1,0 +1,84 @@
+{
+  "slug": "bildu",
+  "nombre": "Euskal Herria Bildu",
+  "siglas": "EH BILDU",
+  "color": "#a3c940",
+  "candidato": null,
+  "ideologia": "Izquierda · independentista vasco",
+  "ambito": "autonomico",
+  "confianza": "media",
+  "notaConfianza": "Algunas posiciones se estiman a partir de su programa de 2023.",
+  "descripcion": "Izquierda independentista vasca. Defiende el reconocimiento de Euskal Herria como nación, sanidad exclusivamente pública, impuestos a energéticas y grandes distribuidoras y la derogación de la «ley mordaza».",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": 30
+  },
+  "areas": {
+    "economia": [
+      "Impuesto permanente a energéticas y nuevo impuesto a grandes distribuidoras alimentarias."
+    ],
+    "vivienda": [
+      "Tope estructural del 2 % a la actualización anual del alquiler; limitar la compra por fondos."
+    ],
+    "pensiones": [
+      "Pensiones mínimas de al menos 1.220 €, ligadas al SMI."
+    ],
+    "servicios": [
+      "Reformar la Ley 15/97 para una sanidad exclusivamente pública."
+    ],
+    "territorio": [
+      "Reconocimiento de Euskal Herria como nación y derecho a decidir."
+    ],
+    "justicia": [
+      "Derogar la «ley mordaza»; nueva Ley de Extranjería."
+    ]
+  },
+  "posiciones": {
+    "q01": -2,
+    "q02": 2,
+    "q03": null,
+    "q04": 2,
+    "q05": 2,
+    "q06": 2,
+    "q07": -1,
+    "q08": 2,
+    "q09": -2,
+    "q10": -2,
+    "q11": null,
+    "q12": 2,
+    "q13": null,
+    "q14": 2,
+    "q15": -2,
+    "q16": null,
+    "q17": 2,
+    "q18": -2,
+    "q19": -2,
+    "q20": null,
+    "q21": null,
+    "q22": -2,
+    "q23": null,
+    "q24": 2,
+    "q25": null,
+    "q26": null,
+    "q27": -2,
+    "q28": 2,
+    "q29": null,
+    "q30": -2,
+    "q31": null,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    },
+    {
+      "titulo": "ele29n.es · Posiciones de los partidos",
+      "url": "https://ele29n.es/partidos/"
+    }
+  ]
+}

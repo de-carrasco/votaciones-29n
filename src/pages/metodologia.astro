@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import { eleccion, preguntas, areas, ejes, partidos, conDatos, totalCandidaturas, fuenteCandidaturas } from '../lib/data';
+---
+<Base title="Metodología" active="metodologia">
+  <section>
+    <div class="wrap narrow">
+      <span class="eyebrow"><span class="dot"></span> Cómo se calcula</span>
+      <h1 style="margin-top:16px">Metodología</h1>
+      <p class="muted">Brújula 29N es una herramienta orientativa e independiente. No pertenece a ningún partido y no recomienda un voto: muestra qué candidaturas se parecen más a tus respuestas.</p>
+
+      <div class="card block">
+        <h2>1 · El cuestionario</h2>
+        <p>{preguntas.length} afirmaciones repartidas en {areas.length} ámbitos ({areas.map((a) => a.nombre).join(', ')}). Respondes en una escala de 5 puntos (−2 muy en desacuerdo … +2 muy de acuerdo). Puedes saltar preguntas y marcar con ★ las que más te importan: esas pesan el doble.</p>
+      </div>
+
+      <div class="card block">
+        <h2>2 · Tu cuadrante</h2>
+        <p>Cada pregunta se asocia, como mucho, a un eje:</p>
+        <ul>
+          {Object.values(ejes).map((e) => <li><b>{e.nombre}</b> ({e.negativo} ↔ {e.positivo}): {e.descripcion}</li>)}
+        </ul>
+        <p>La posición en cada eje es la media de tus respuestas a las preguntas de ese eje, orientada según la afirmación y escalada de −1 a +1. La brújula usa Economía (horizontal) y Sociedad (vertical); Territorio se muestra como barra aparte. Las preguntas sobre la Comunitat Valenciana, nucleares, la UE y animales no mueven los ejes, pero sí cuentan para la afinidad.</p>
+      </div>
+
+      <div class="card block">
+        <h2>3 · La afinidad con cada partido</h2>
+        <p>Cada partido tiene una posición codificada (−2 a +2) en cada pregunta, a partir de su programa de 2026 y de comparativas de prensa. Cuando no hay información clara la posición queda <i>vacía</i> y esa pregunta no cuenta para ese partido.</p>
+        <p class="formula">acuerdo = 1 − |tu respuesta − posición del partido| / 4</p>
+        <p>La afinidad es la media ponderada de ese acuerdo. Si un partido solo tiene posición en una parte pequeña de tus respuestas (cobertura por debajo del 50 %), su porcentaje se acerca proporcionalmente al 50 % para que unas pocas coincidencias no lo inflen; lo verás marcado como <span class="lowcov">poca info</span>.</p>
+        <p>Las coaliciones sin datos propios (por ejemplo, Unidad del Pueblo Canario) toman la media de los partidos que las integran.</p>
+      </div>
+
+      <div class="card block">
+        <h2>4 · Todos los partidos y tu provincia</h2>
+        <ul>
+          <li><b>Todos los partidos</b>: ranking de los {partidos.filter(conDatos).length} partidos y coaliciones cuyo programa hemos analizado, estatales y autonómicos.</li>
+          <li><b>Mi provincia</b>: eliges tu circunscripción y ves solo las candidaturas de tu papeleta al Congreso, con el nombre con el que se presentan allí. Las que no tienen programa analizado aparecen como «sin datos».</li>
+          <li>Candidaturas: {totalCandidaturas} listas en las 52 circunscripciones. {fuenteCandidaturas}</li>
+        </ul>
+      </div>
+
+      <div class="card block">
+        <h2>5 · Límites</h2>
+        <ul>
+          <li>Codificar un programa en un número es una simplificación. Las posiciones de partidos con información parcial (marcados en su ficha) son menos fiables, y los partidos sin programa analizado quedan fuera del cálculo.</li>
+          <li>No se tienen en cuenta encuestas, liderazgo, gestión pasada ni voto útil. Solo entran en el reparto de cada provincia las listas con al menos el 3 % de los votos.</li>
+          <li>Datos actualizados el {eleccion.actualizado}. Si detectas un error, consulta el programa original.</li>
+          <li>Privacidad: el test funciona por completo en tu navegador. Las respuestas solo se guardan en tu propio dispositivo (y en el enlace si decides compartirlo).</li>
+        </ul>
+      </div>
+
+      <h2 id="fuentes" style="margin-top:44px">Fuentes generales</h2>
+      <ul class="fuentes">
+        {eleccion.fuentes.map((f) => <li><a href={f.url} target="_blank" rel="noopener noreferrer">{f.titulo} ↗</a></li>)}
+      </ul>
+      <p class="small muted">Cada ficha de partido enlaza además sus fuentes específicas.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .block { margin-top: 20px; }
+  .block h2 { font-size: 1.4rem; }
+  .block ul { padding-left: 20px; display: grid; gap: 8px; }
+  .block p:last-child, .block ul:last-child { margin-bottom: 0; }
+  .formula { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; background: rgba(255,255,255,.05); padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); font-size: .92rem; }
+  .lowcov { font-size: .72rem; color: #fbbf24; text-transform: uppercase; letter-spacing: .06em; }
+  .fuentes { padding-left: 18px; display: grid; gap: 6px; }
+  .fuentes a { color: #c4b5fd; }
+</style>

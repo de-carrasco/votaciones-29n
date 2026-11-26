@@ -1,0 +1,29 @@
+{
+  "slug": "upc",
+  "nombre": "Unidad del Pueblo Canario",
+  "siglas": "UPC",
+  "color": "#7c3aed",
+  "candidato": null,
+  "ideologia": "Izquierda · canarista",
+  "ambito": "autonomico",
+  "confianza": "media",
+  "notaConfianza": "Coalición de NC-BC, Podemos, IU y Sumar: su afinidad se calcula como la media de Frente Amplio y Podemos.",
+  "descripcion": "Coalición canaria de Nueva Canarias-Bloque Canarista, Podemos, Izquierda Unida y Sumar.",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": null
+  },
+  "areas": {},
+  "posiciones": {},
+  "posicionesDe": [
+    "frente-amplio",
+    "podemos"
+  ],
+  "fuentes": [
+    {
+      "titulo": "DobleLectura · Candidaturas por provincia (BOE 3-nov-2026)",
+      "url": "https://doblelectura.es/elecciones-generales-2026"
+    }
+  ]
+}

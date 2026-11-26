@@ -1,0 +1,74 @@
+{
+  "slug": "adelante-andalucia",
+  "nombre": "Adelante Andalucía",
+  "siglas": "ADELANTE",
+  "color": "#00a650",
+  "candidato": null,
+  "ideologia": "Izquierda · andalucista",
+  "ambito": "autonomico",
+  "confianza": "media",
+  "notaConfianza": "Posiciones tomadas solo de la comparativa de Electomanía.",
+  "descripcion": "Izquierda andalucista, ecosocialista y feminista: jornada de 32 horas, sanidad 100 % pública y prioridad al clima.",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": null
+  },
+  "areas": {
+    "trabajo": [
+      "Jornada de 32 horas; jubilación a los 64."
+    ],
+    "servicios": [
+      "Sanidad 100 % pública, fin de los conciertos."
+    ],
+    "vivienda": [
+      "Ningún alquiler por encima del 20 % del salario."
+    ],
+    "exterior": [
+      "Salir de la OTAN o votar la permanencia; rechazo a subir el gasto en defensa."
+    ]
+  },
+  "posiciones": {
+    "q01": null,
+    "q02": 2,
+    "q03": null,
+    "q04": 2,
+    "q05": null,
+    "q06": 2,
+    "q07": null,
+    "q08": null,
+    "q09": null,
+    "q10": null,
+    "q11": 2,
+    "q12": 2,
+    "q13": null,
+    "q14": null,
+    "q15": null,
+    "q16": null,
+    "q17": null,
+    "q18": null,
+    "q19": null,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": 2,
+    "q24": null,
+    "q25": null,
+    "q26": null,
+    "q27": -2,
+    "q28": null,
+    "q29": -2,
+    "q30": -2,
+    "q31": null,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    }
+  ]
+}

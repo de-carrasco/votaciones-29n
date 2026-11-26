@@ -1,0 +1,83 @@
+{
+  "slug": "frente-obrero",
+  "nombre": "Frente Obrero",
+  "siglas": "FO",
+  "color": "#b91c1c",
+  "candidato": "Roberto Vaquero (referente)",
+  "ideologia": "Obrerismo patriótico · soberanista",
+  "descripcion": "Se define como «un movimiento patriota y revolucionario» («Patria, orden y lucha obrera»). Combina reivindicaciones obreras (reindustrialización, vivienda pública) con posiciones duras en inmigración, contra la «ideología de género» y contra la UE.",
+  "confianza": "baja",
+  "notaConfianza": "Solo se pudo leer el resumen de 10 puntos de su web; el PDF del programa no estaba accesible.",
+  "programa": {
+    "titulo": "Programa Frente Obrero",
+    "medidas": "resumen de 10 puntos",
+    "paginas": null
+  },
+  "areas": {
+    "economia": [
+      "Reindustrializar España; acabar con «el expolio de la cuota de autónomos».",
+      "Inversión, tecnificación y protección para la España rural."
+    ],
+    "vivienda": [
+      "Vivienda pública, lucha contra fondos buitre y especuladores, y mano dura contra la ocupación."
+    ],
+    "inmigracion": [
+      "«Fronteras defendidas y fin del modelo migratorio actual».",
+      "No a la regularización masiva; expulsión de quien no respete las normas («remigración»).",
+      "«Contra la islamización»."
+    ],
+    "territorio": [
+      "Contra el separatismo; comunidades con las mismas competencias."
+    ],
+    "derechos": [
+      "Derogar las leyes de «ideología de género»."
+    ],
+    "exterior": [
+      "Soberanía: «las decisiones, para los españoles; no para burócratas europeos ni lobbies»."
+    ]
+  },
+  "posiciones": {
+    "q01": null,
+    "q02": null,
+    "q03": 1,
+    "q04": null,
+    "q05": null,
+    "q06": null,
+    "q07": -1,
+    "q08": 2,
+    "q09": 2,
+    "q10": null,
+    "q11": null,
+    "q12": null,
+    "q13": null,
+    "q14": -2,
+    "q15": 2,
+    "q16": 2,
+    "q17": -2,
+    "q18": 1,
+    "q19": null,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": null,
+    "q24": null,
+    "q25": -2,
+    "q26": null,
+    "q27": null,
+    "q28": null,
+    "q29": null,
+    "q30": null,
+    "q31": null,
+    "q32": 2,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "frenteobrero.es · Resumen del programa",
+      "url": "https://frenteobrero.es/"
+    }
+  ],
+  "ambito": "estatal"
+}

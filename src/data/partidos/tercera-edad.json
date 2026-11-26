@@ -1,0 +1,24 @@
+{
+  "slug": "tercera-edad",
+  "nombre": "Tercera Edad en Acción",
+  "siglas": "3e",
+  "color": "#a8a29e",
+  "candidato": null,
+  "ideologia": "Mayores",
+  "ambito": "estatal",
+  "confianza": "sin-datos",
+  "descripcion": "Candidatura proclamada al Congreso. No se ha analizado su programa, así que no entra en el cálculo de afinidad.",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": null
+  },
+  "areas": {},
+  "posiciones": {},
+  "fuentes": [
+    {
+      "titulo": "DobleLectura · Candidaturas por provincia (BOE 3-nov-2026)",
+      "url": "https://doblelectura.es/elecciones-generales-2026"
+    }
+  ]
+}

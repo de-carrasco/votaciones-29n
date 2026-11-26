@@ -1,0 +1,106 @@
+{
+  "slug": "podemos",
+  "nombre": "Podemos",
+  "siglas": "PODEMOS",
+  "color": "#6c2d82",
+  "candidato": "Irene Montero",
+  "ideologia": "Izquierda · populismo de izquierdas",
+  "descripcion": "Concurre por separado del Frente Amplio, con Alianza Verde. Programa «Así de básico: paz, casa y trabajo» (141 páginas, 442 medidas): rebaja del 40 % de los alquileres, 30 horas semanales, SMI de 1.800 € y «ni un euro más a armas».",
+  "confianza": "alta",
+  "programa": {
+    "titulo": "Así de básico: paz, casa y trabajo",
+    "medidas": "442 medidas",
+    "paginas": 141
+  },
+  "areas": {
+    "economia": [
+      "Nacionalizar Repsol y crear una empresa pública de energía; empresas públicas de alimentación.",
+      "Impuestos permanentes a beneficios de banca y energéticas.",
+      "Derogar la reforma del artículo 135 de la Constitución."
+    ],
+    "trabajo": [
+      "Salario mínimo de 1.800 € por ley.",
+      "Jornada de 30 horas semanales."
+    ],
+    "vivienda": [
+      "Rebaja del 40 % de los alquileres por ley.",
+      "Prohibir comprar viviendas que no sean residencia habitual.",
+      "Expropiar el uso de viviendas a quien tenga más de diez.",
+      "«Ningún desahucio sin alternativa habitacional»."
+    ],
+    "pensiones": [
+      "Jubilación ordinaria a los 63 años."
+    ],
+    "servicios": [
+      "Gestión pública directa de sanidad, educación y residencias.",
+      "Transporte público gratuito."
+    ],
+    "inmigracion": [
+      "Regularización extraordinaria y cierre de los CIE.",
+      "Nacionalidad de origen para nacidos en España con un progenitor residente legal."
+    ],
+    "territorio": [
+      "Referéndum de autodeterminación."
+    ],
+    "instituciones": [
+      "Referéndum sobre monarquía o república.",
+      "Suprimir la Audiencia Nacional."
+    ],
+    "exterior": [
+      "Salir de la OTAN o votar la permanencia; cierre de las bases de Rota y Morón.",
+      "Rechazo al 5 % del PIB en defensa; embargo de armas a Israel."
+    ]
+  },
+  "posiciones": {
+    "q01": -2,
+    "q02": 2,
+    "q03": 2,
+    "q04": 2,
+    "q05": 2,
+    "q06": 2,
+    "q07": -2,
+    "q08": 2,
+    "q09": -2,
+    "q10": -2,
+    "q11": 2,
+    "q12": 2,
+    "q13": -2,
+    "q14": 2,
+    "q15": -2,
+    "q16": -2,
+    "q17": 2,
+    "q18": -2,
+    "q19": -2,
+    "q20": null,
+    "q21": null,
+    "q22": -2,
+    "q23": 2,
+    "q24": 2,
+    "q25": 2,
+    "q26": 2,
+    "q27": -2,
+    "q28": 2,
+    "q29": -2,
+    "q30": -2,
+    "q31": 2,
+    "q32": -1,
+    "q33": 2,
+    "q34": -2,
+    "q35": 1
+  },
+  "fuentes": [
+    {
+      "titulo": "Programa «Así de básico: paz, casa y trabajo» (PDF vía Demócrata)",
+      "url": "https://www.democrata.es/uploads/s1/35/51/60/4/29n-programa-podemos-paz-casa-y-trabajo.pdf"
+    },
+    {
+      "titulo": "Rankia · Qué propone cada partido en economía",
+      "url": "https://www.rankia.com/blog/opiniones/7550647-programas-electorales-29-n-que-propone-cada-partido-economia"
+    },
+    {
+      "titulo": "Campaña pazcasaytrabajo.es",
+      "url": "https://pazcasaytrabajo.es/"
+    }
+  ],
+  "ambito": "estatal"
+}

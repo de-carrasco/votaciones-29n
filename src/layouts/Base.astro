@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { eleccion } from '../lib/data';
+import { u } from '../lib/paths';
+import interUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url';
+import frauncesUrl from '../assets/fonts/fraunces-latin-wght-normal.woff2?url';
+
+interface Props { title?: string; description?: string; active?: string }
+const { title, description = 'Test de afinidad política para las elecciones generales del 29 de noviembre de 2026: descubre tu cuadrante ideológico y qué partidos de tu provincia encajan contigo.', active } = Astro.props;
+const fullTitle = title ? `${title} · Brújula 29N` : 'Brújula 29N · ¿A quién votar el 29N?';
+const nav = [
+  { href: u(), label: 'Inicio', id: 'inicio' },
+  { href: u('test/'), label: 'Hacer el test', id: 'test' },
+  { href: u('partidos/'), label: 'Partidos', id: 'partidos' },
+  { href: u('metodologia/'), label: 'Metodología', id: 'metodologia' },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#060914" />
+    <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="bg-noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a href={u()} class="brand" aria-label="Brújula 29N, inicio">
+          <img src={u('favicon.svg')} alt="" width="30" height="30" />
+          <span>Brújula <b class="grad-text">29N</b></span>
+        </a>
+        <nav aria-label="Principal">
+          {nav.map((n) => <a href={n.href} class:list={['nav-a', { on: active === n.id, cta: n.id === 'test', home: n.id === 'inicio' }]}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div>
+          <strong>Brújula 29N</strong> · Elecciones generales del {eleccion.fechaTexto}
+          <p class="faint tiny">Herramienta orientativa e independiente, sin afiliación a ningún partido. Datos recopilados el {eleccion.actualizado} a partir de programas, comparativas de prensa y las candidaturas del BOE; revisa las <a href={u('metodologia/#fuentes')}>fuentes</a>. Código abierto en <a href="https://github.com/de-carrasco/votaciones-29n">GitHub</a>. Tus respuestas no salen de tu navegador.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: rgba(6, 9, 20, 0.6); border-bottom: 1px solid var(--border); }
+  .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .brand img { border-radius: 9px; }
+  nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-a { padding: 8px 13px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 550; white-space: nowrap; transition: color .2s, background .2s; }
+  .nav-a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-a.on { color: var(--text); background: var(--surface-2); }
+  .nav-a.cta { color: #fff; background: linear-gradient(120deg, rgba(139,108,255,.35), rgba(255,92,138,.35)); border: 1px solid rgba(255,255,255,.15); }
+  @media (max-width: 680px) {
+    .brand span { display: none; }
+    .nav-a.home { display: none; }
+    .nav-a { padding: 7px 10px; font-size: 0.85rem; }
+  }
+  .foot { border-top: 1px solid var(--border); margin-top: 40px; padding: 32px 0 44px; color: var(--muted); font-size: 0.9rem; }
+  .foot a { color: var(--text); }
+</style>

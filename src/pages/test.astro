@@ -1,0 +1,471 @@
+---
+import Base from '../layouts/Base.astro';
+import { preguntas, escala } from '../lib/data';
+import { u } from '../lib/paths';
+---
+<Base title="Test" active="test">
+  <section id="quiz" class="quiz">
+    <div class="wrap narrow">
+      <div class="q-top">
+        <span class="chip" id="q-area"><span class="sw"></span><span></span></span>
+        <span class="faint small" id="q-count"></span>
+      </div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+
+      <article class="card q-card" id="q-card" aria-live="polite">
+        <h1 class="q-text" id="q-text"></h1>
+        <details class="ctx">
+          <summary>¿Qué dicen los partidos?</summary>
+          <p id="q-ctx" class="muted small"></p>
+        </details>
+
+        <div class="answers" role="group" aria-label="Tu respuesta">
+          {escala.slice().reverse().map((e, i) => (
+            <button class="ans" data-v={e.valor} type="button">
+              <span class="key">{5 - i}</span>
+              <span class="lbl">{e.etiqueta}</span>
+              <span class="tick" aria-hidden="true">✓</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="q-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="prev">← Anterior</button>
+          <button type="button" class="btn btn-sm star" id="star" aria-pressed="false"><span class="st">☆</span> Importante para mí</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="skip">No sé / saltar →</button>
+        </div>
+      </article>
+      <div class="finish-row"><button type="button" class="btn btn-sm" id="finish" hidden>Ver mi resultado ya →</button></div>
+      <p class="tiny faint hint">Atajos: teclas <kbd>1</kbd>–<kbd>5</kbd> para responder, <kbd>I</kbd> importante, <kbd>S</kbd> saltar, <kbd>←</kbd> atrás.</p>
+    </div>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <div class="wrap">
+      <div class="r-hero">
+        <div class="card r-compass">
+          <div id="r-svg"></div>
+          <div class="legend tiny faint">Puntos tenues = partidos con información limitada.</div>
+        </div>
+        <div class="r-profile">
+          <span class="eyebrow"><span class="dot"></span> Tu resultado</span>
+          <h1 id="r-title"></h1>
+          <p class="muted" id="r-text"></p>
+          <div class="axes" id="r-axes"></div>
+          <div class="r-actions">
+            <button class="btn btn-primary btn-sm" id="share" type="button">Copiar enlace al resultado</button>
+            <button class="btn btn-sm" id="review" type="button">Revisar respuestas</button>
+            <button class="btn btn-ghost btn-sm" id="restart" type="button">Empezar de nuevo</button>
+          </div>
+          <p class="tiny faint" id="r-answered"></p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab on" data-tab="generales" aria-selected="true">Todos los partidos</button>
+        <button role="tab" class="tab" data-tab="provincia" aria-selected="false">Mi provincia</button>
+        <button role="tab" class="tab" data-tab="areas" aria-selected="false">Por ámbitos</button>
+      </div>
+
+      <div class="panel" data-panel="generales">
+        <p class="muted panel-intro">Afinidad con todos los partidos cuyo programa hemos analizado, comparando tus respuestas con sus posiciones. Es un ranking ideológico: no tiene en cuenta encuestas ni voto útil. Cada partido indica en cuántas provincias se presenta.</p>
+        <div id="r-generales" class="rank"></div>
+      </div>
+      <div class="panel" data-panel="provincia" hidden>
+        <label class="prov-pick"><span>¿Dónde votas?</span><select id="prov"></select></label>
+        <div id="r-prov-note"></div>
+        <div id="r-prov" class="rank"></div>
+      </div>
+      <div class="panel" data-panel="areas" hidden>
+        <p class="muted panel-intro">Tu afinidad por ámbito con los partidos que más se te acercan. Las celdas vacías son temas en los que el partido no tiene una posición clara.</p>
+        <div id="r-areas" class="heat-wrap"></div>
+      </div>
+
+      <p class="tiny faint disclaimer">Resultado orientativo. Las posiciones se han codificado a partir de los programas de 2026 y de comparativas de prensa (ver <a href={u('metodologia/')}>metodología</a>). Lee los programas y vota con tu propio criterio.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { preguntas, areas, partidos, partidoPorSlug, provincias, provinciasDe, conDatos } from '../lib/data';
+  import { afinidad, compassPartido, compassUsuario, compassSVG, nombreCuadrante, type Afinidad } from '../lib/scoring';
+  import { u } from '../lib/paths';
+  import type { Partido, Respuestas } from '../lib/types';
+
+  const KEY = 'brujula29n:v1';
+  const areaById = Object.fromEntries(areas.map((a) => [a.id, a]));
+  const qById = Object.fromEntries(preguntas.map((q) => [q.id, q]));
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
+
+  let answers: Respuestas = {};
+  let idx = 0;
+  const pendingImp = new Set<string>();
+
+  // ---------- persistence & share encoding ----------
+  const CODES = 'abcde';
+  function encode(r: Respuestas): string {
+    return preguntas.map((q) => {
+      const a = r[q.id];
+      if (!a) return '_';
+      const c = a.v === null ? 's' : CODES[a.v + 2];
+      return a.w > 1 ? c.toUpperCase() : c;
+    }).join('');
+  }
+  function decode(s: string): Respuestas | null {
+    if (s.length !== preguntas.length || !/^[a-esA-ES_]+$/.test(s)) return null;
+    const r: Respuestas = {};
+    preguntas.forEach((q, i) => {
+      const ch = s[i];
+      if (ch === '_') return;
+      const lo = ch.toLowerCase();
+      r[q.id] = { v: lo === 's' ? null : CODES.indexOf(lo) - 2, w: ch === lo ? 1 : 2 };
+    });
+    return r;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ answers, idx })); } catch { /* private mode */ }
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      answers = d.answers ?? {};
+      idx = Math.min(d.idx ?? 0, preguntas.length - 1);
+    } catch { /* ignore */ }
+  }
+
+  // ---------- quiz ----------
+  const progress = $('#progress');
+  progress.innerHTML = preguntas.map((q) => `<i style="--c:${areaById[q.area].color}"></i>`).join('');
+  const segs = Array.from(progress.children) as HTMLElement[];
+  const ansBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.ans'));
+  const starBtn = $<HTMLButtonElement>('#star');
+
+  function render() {
+    const q = preguntas[idx];
+    const area = areaById[q.area];
+    const a = answers[q.id];
+    const chip = $('#q-area');
+    (chip.children[0] as HTMLElement).style.background = area.color;
+    chip.children[1].textContent = area.nombre;
+    $('#q-count').textContent = `${idx + 1} / ${preguntas.length}`;
+    const card = $('#q-card');
+    card.style.setProperty('--ac', area.color);
+    card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
+    $('#q-text').textContent = q.texto;
+    $('#q-ctx').textContent = q.contexto;
+    (card.querySelector('details') as HTMLDetailsElement).open = false;
+    ansBtns.forEach((b) => b.classList.toggle('sel', !!a && a.v !== null && Number(b.dataset.v) === a.v));
+    const imp = a ? a.w > 1 : pendingImp.has(q.id);
+    starBtn.classList.toggle('on', imp);
+    starBtn.setAttribute('aria-pressed', String(imp));
+    starBtn.querySelector('.st')!.textContent = imp ? '★' : '☆';
+    $<HTMLButtonElement>('#prev').disabled = idx === 0;
+    $('#finish').hidden = Object.values(answers).filter((x) => x.v !== null).length < 12;
+    segs.forEach((s, i) => {
+      const qa = answers[preguntas[i].id];
+      s.className = (i === idx ? 'cur ' : '') + (qa ? (qa.v === null ? 'skip' : 'done') : '');
+    });
+  }
+
+  function answer(v: number | null) {
+    if (busy) return;
+    const q = preguntas[idx];
+    const w = answers[q.id]?.w ?? (pendingImp.has(q.id) ? 2 : 1);
+    pendingImp.delete(q.id);
+    answers[q.id] = { v, w };
+    save();
+    busy = true;
+    setTimeout(() => {
+      busy = false;
+      if (idx < preguntas.length - 1) { idx++; save(); render(); }
+      else showResults();
+    }, v === null ? 0 : 170);
+  }
+  let busy = false;
+
+  ansBtns.forEach((b) => b.addEventListener('click', () => {
+    ansBtns.forEach((x) => x.classList.remove('sel'));
+    b.classList.add('sel');
+    answer(Number(b.dataset.v));
+  }));
+  $('#finish').addEventListener('click', () => showResults());
+  $('#skip').addEventListener('click', () => answer(null));
+  $('#prev').addEventListener('click', () => { if (idx > 0) { idx--; save(); render(); } });
+  starBtn.addEventListener('click', () => {
+    const q = preguntas[idx];
+    // Importance can be set before answering: it is kept in `pendingImp` until the answer arrives.
+    const a = answers[q.id];
+    if (a) a.w = a.w > 1 ? 1 : 2;
+    else if (pendingImp.has(q.id)) pendingImp.delete(q.id);
+    else pendingImp.add(q.id);
+    save(); render();
+  });
+  segs.forEach((s, i) => s.addEventListener('click', () => { idx = i; save(); render(); }));
+
+  document.addEventListener('keydown', (e) => {
+    if ($('#quiz').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k >= '1' && k <= '5') { ansBtns[5 - Number(k)].click(); }
+    else if (k === 's') answer(null);
+    else if (k === 'i') starBtn.click();
+    else if (e.key === 'ArrowLeft') $('#prev').click();
+  });
+
+  // ---------- results ----------
+  const pct = (n: number) => `${Math.round(n)}%`;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  function axisBar(label: string, neg: string, pos: string, v: number | null) {
+    if (v === null) return '';
+    const left = ((v + 1) / 2) * 100;
+    return `<div class="axis-row"><div class="axis-lbl"><span>${neg}</span><b>${label}</b><span>${pos}</span></div>
+      <div class="axis-track"><i style="left:${left}%"></i></div></div>`;
+  }
+
+  function why(af: Afinidad, p: { color: string }) {
+    const li = (arr: { id: string }[], cls: string) => arr.map((x) => `<li class="${cls}">${esc(qById[x.id].texto)}</li>`).join('');
+    const ok = li(af.acuerdos, 'ok'), ko = li(af.desacuerdos, 'ko');
+    return `<div class="why">${ok ? `<div><h4>Coincidís en</h4><ul>${ok}</ul></div>` : ''}${ko ? `<div><h4>Discrepáis en</h4><ul>${ko}</ul></div>` : ''}
+      <p class="tiny faint">Comparado en ${af.comunes} preguntas · cobertura ${pct(af.cobertura * 100)} de tus respuestas.</p></div>`;
+  }
+
+  function rankRow(i: number, o: { nombre: string; sub: string; color: string; af: Afinidad | null; href?: string; note?: string; badge?: string }) {
+    const score = o.af ? o.af.score : null;
+    const low = o.af && o.af.cobertura < 0.5;
+    return `<details class="row ${i === 0 && score !== null ? 'top' : ''}" style="--pc:${o.color}">
+      <summary>
+        <span class="rk">${score === null ? '–' : i + 1}</span>
+        <span class="who"><span class="nm">${esc(o.nombre)}${o.badge ? ` <span class="badge">${o.badge}</span>` : ''}</span><span class="sub faint">${esc(o.sub)}</span></span>
+        <span class="val">${score === null ? '<span class="faint small">sin datos</span>' : `<b>${pct(score)}</b>${low ? '<span class="lowcov" title="El partido tiene posición en pocas de tus respuestas">poca info</span>' : ''}`}</span>
+        <span class="bar"><i data-w="${score ?? 0}" style="background:${o.color}"></i></span>
+      </summary>
+      <div class="row-body">
+        ${o.note ? `<p class="note">${o.note}</p>` : ''}
+        ${o.af ? why(o.af, o) : '<p class="faint small">No hay información suficiente sobre su programa para calcular la afinidad.</p>'}
+        ${o.href ? `<a class="btn btn-sm" href="${o.href}">Ver ficha y programa →</a>` : ''}
+      </div>
+    </details>`;
+  }
+
+  function sortByScore<T extends { af: Afinidad | null }>(arr: T[]) {
+    return arr.sort((a, b) => (b.af?.score ?? -1) - (a.af?.score ?? -1));
+  }
+
+  function showResults() {
+    const answered = Object.values(answers).filter((a) => a.v !== null).length;
+    if (answered < 5) { alert('Responde al menos 5 preguntas para obtener un resultado.'); return; }
+    $('#quiz').hidden = true;
+    $('#results').hidden = false;
+    history.replaceState(null, '', `#r=${encode(answers)}`);
+    window.scrollTo({ top: 0 });
+
+    // Profile + compass
+    const uc = compassUsuario(preguntas, answers);
+    const cu = nombreCuadrante(uc);
+    $('#r-title').innerHTML = `Eres <span class="grad-text">${cu.titulo}</span>`;
+    $('#r-text').textContent = cu.texto;
+    $('#r-answered').textContent = `Has respondido ${answered} de ${preguntas.length} preguntas.`;
+    $('#r-axes').innerHTML =
+      axisBar('Economía', 'Izquierda', 'Derecha', uc.eco) +
+      axisBar('Sociedad', 'Progresista', 'Conservador', uc.soc) +
+      axisBar('Territorio', 'Plurinacional', 'Centralista', uc.terr);
+
+    const pts = partidos.filter((p) => conDatos(p) && (p.ambito === 'estatal' || (provinciasDe[p.slug]?.length ?? 0) >= 3)).map((p) => ({ p, c: compassPartido(preguntas, p) }))
+      .filter(({ c }) => c.eco !== null && c.soc !== null)
+      .map(({ p, c }) => ({ x: c.eco!, y: c.soc!, label: p.siglas, color: p.color, tenue: p.confianza !== 'alta', href: u(`partidos/${p.slug}/`) }));
+    pts.push({ x: uc.eco ?? 0, y: uc.soc ?? 0, label: 'TÚ', color: '#fff', usuario: true } as any);
+    $('#r-svg').innerHTML = compassSVG(pts, 520);
+
+    // Generales: every party with analysed positions
+    const nP = (s: string) => provinciasDe[s]?.length ?? 0;
+    const gen = sortByScore(partidos.filter(conDatos).map((p) => ({ p, af: afinidad(preguntas, answers, p.posiciones) })));
+    $('#r-generales').innerHTML = gen.map(({ p, af }, i) => rankRow(i, {
+      nombre: p.nombre, sub: [p.candidato, p.ideologia].filter(Boolean).join(' · '), color: p.color, af,
+      href: u(`partidos/${p.slug}/`), note: p.notaConfianza,
+      badge: nP(p.slug) === provincias.length ? 'las 52 provincias' : `${nP(p.slug)} ${nP(p.slug) === 1 ? 'provincia' : 'provincias'}`,
+    })).join('');
+    lastGen = gen;
+    renderProvincia();
+
+    // Areas heatmap (top 6 parties)
+    const cols: Partido[] = gen.filter((x) => x.af).slice(0, 6).map((x) => x.p);
+    const rows = areas.map((a) => {
+      const qs = preguntas.filter((q) => q.area === a.id);
+      const cells = cols.map((p) => {
+        const af = afinidad(qs, answers, p.posiciones);
+        if (!af || af.comunes === 0) return '<td class="na">·</td>';
+        const v = af.raw;
+        const hue = Math.round((v / 100) * 140);
+        return `<td style="background:hsla(${hue},70%,45%,.${Math.round(25 + v / 2.5)})">${Math.round(v)}</td>`;
+      }).join('');
+      return `<tr><th><span class="sw" style="background:${a.color}"></span>${a.nombre}</th>${cells}</tr>`;
+    }).join('');
+    $('#r-areas').innerHTML = `<table class="heat"><thead><tr><th></th>${cols.map((p) => `<th><span class="sw" style="background:${p.color}"></span>${p.siglas}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+
+    animateBars();
+  }
+
+  function animateBars() {
+    requestAnimationFrame(() => setTimeout(() => {
+      document.querySelectorAll<HTMLElement>('.panel:not([hidden]) .rank .bar i').forEach((b) => (b.style.width = `${b.dataset.w}%`));
+    }, 60));
+  }
+
+  // ---------- my province ----------
+  let lastGen: { p: Partido; af: Afinidad | null }[] = [];
+  const PROV_KEY = 'brujula29n:provincia';
+  const sel = $<HTMLSelectElement>('#prov');
+  sel.innerHTML = '<option value="">Elige tu provincia…</option>' +
+    provincias.map((p) => `<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+  try { sel.value = localStorage.getItem(PROV_KEY) ?? ''; } catch { /* ignore */ }
+  sel.addEventListener('change', () => {
+    try { localStorage.setItem(PROV_KEY, sel.value); } catch { /* ignore */ }
+    renderProvincia(); animateBars();
+  });
+
+  function renderProvincia() {
+    const pr = provincias.find((p) => p.id === sel.value);
+    if (!pr) { $('#r-prov').innerHTML = '<p class="faint">Elige tu provincia para ver solo las candidaturas de tu papeleta al Congreso.</p>'; $('#r-prov-note').innerHTML = ''; return; }
+    const lists = sortByScore(pr.listas.map((l) => {
+      const p = partidoPorSlug[l.partido];
+      return { l, p, af: conDatos(p) ? afinidad(preguntas, answers, p.posiciones) : null };
+    }));
+    $('#r-prov').innerHTML = lists.map(({ l, p, af }, i) => rankRow(i, {
+      nombre: l.nombre ?? p.nombre, sub: l.nombre ? `${p.nombre} · ${p.ideologia}` : p.ideologia, color: p.color, af,
+      href: u(`partidos/${p.slug}/`), note: p.notaConfianza,
+    })).join('');
+    const top = lastGen.find((x) => x.af)?.p;
+    let note = `<div class="callout soft">${pr.listas.length} candidaturas al Congreso en ${esc(pr.nombre)} (${esc(pr.comunidad)}). Solo entran en el reparto de escaños las listas con al menos el 3 % de los votos válidos de la provincia.</div>`;
+    if (top && !pr.listas.some((l) => l.partido === top.slug)) {
+      note = `<div class="callout">Tu partido más afín, <b>${esc(top.nombre)}</b>, no presenta lista en ${esc(pr.nombre)}.</div>` + note;
+    }
+    $('#r-prov-note').innerHTML = note;
+  }
+
+  // tabs
+  document.querySelectorAll<HTMLButtonElement>('.tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll<HTMLButtonElement>('.tab').forEach((x) => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+    document.querySelectorAll<HTMLElement>('.panel').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.tab));
+    animateBars();
+  }));
+
+  $('#share').addEventListener('click', async () => {
+    const url = location.href;
+    try { await navigator.clipboard.writeText(url); $('#share').textContent = '¡Enlace copiado!'; }
+    catch { prompt('Copia este enlace:', url); }
+  });
+  $('#review').addEventListener('click', () => { idx = 0; $('#results').hidden = true; $('#quiz').hidden = false; render(); window.scrollTo({ top: 0 }); });
+  $('#restart').addEventListener('click', () => {
+    if (!confirm('¿Borrar tus respuestas y empezar de nuevo?')) return;
+    answers = {}; idx = 0; save(); history.replaceState(null, '', location.pathname);
+    $('#results').hidden = true; $('#quiz').hidden = false; render(); window.scrollTo({ top: 0 });
+  });
+
+  // init
+  const m = location.hash.match(/^#r=([A-Za-z_]+)$/);
+  const shared = m ? decode(m[1]) : null;
+  if (shared) { answers = shared; save(); render(); showResults(); }
+  else { load(); render(); }
+</script>
+
+<style is:global>
+  .quiz { padding-top: 34px; }
+  .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .progress { display: grid; grid-template-columns: repeat(35, 1fr); gap: 3px; margin-bottom: 22px; }
+  .progress i { height: 6px; border-radius: 3px; background: rgba(255,255,255,.09); cursor: pointer; transition: background .3s, transform .2s; }
+  .progress i.done { background: var(--c); }
+  .progress i.skip { background: rgba(255,255,255,.28); }
+  .progress i.cur { transform: scaleY(1.8); box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+  .q-card { position: relative; overflow: hidden; padding: 34px; }
+  .q-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--ac, var(--accent)); }
+  .q-card.enter { animation: qin .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes qin { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+  .q-text { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 600; line-height: 1.25; margin-bottom: 18px; min-height: 2.5em; }
+  .ctx { margin-bottom: 22px; }
+  .ctx summary { cursor: pointer; color: var(--muted); font-size: .9rem; font-weight: 600; list-style: none; display: inline-flex; gap: 6px; align-items: center; }
+  .ctx summary::before { content: 'i'; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-strong); font-size: .7rem; font-style: italic; font-family: var(--display); }
+  .ctx summary::-webkit-details-marker { display: none; }
+  .ctx p { margin: 10px 0 0; padding: 12px 14px; background: rgba(255,255,255,.04); border-radius: 10px; border-left: 3px solid var(--ac, var(--accent)); }
+  .answers { display: grid; gap: 9px; }
+  .ans { --h: 0; display: grid; grid-template-columns: 30px 1fr 20px; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.035); color: var(--text); font: inherit; font-weight: 550; font-size: 1rem; cursor: pointer; transition: background .18s, border-color .18s, transform .12s; }
+  .ans:nth-child(1) { --h: 150; } .ans:nth-child(2) { --h: 120; } .ans:nth-child(3) { --h: 220; } .ans:nth-child(4) { --h: 25; } .ans:nth-child(5) { --h: 0; }
+  .ans:hover { background: hsla(var(--h), 70%, 50%, .12); border-color: hsla(var(--h), 70%, 60%, .5); transform: translateX(3px); }
+  .ans .key { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: hsla(var(--h), 70%, 55%, .18); color: hsl(var(--h), 80%, 75%); font-size: .82rem; font-weight: 800; }
+  .ans .tick { opacity: 0; color: #fff; font-weight: 800; }
+  .ans.sel { background: hsla(var(--h), 70%, 50%, .28); border-color: hsl(var(--h), 70%, 60%); }
+  .ans.sel .tick { opacity: 1; }
+  .q-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .q-actions .btn:disabled { opacity: .35; cursor: default; transform: none; }
+  .star.on { background: rgba(255,179,71,.2); border-color: #ffb347; color: #ffd59a; }
+  .star .st { font-size: 1.05rem; }
+  .hint { text-align: center; margin-top: 16px; }
+  .finish-row { display: flex; justify-content: center; margin-top: 16px; }
+  kbd { font-family: var(--font); font-size: .72rem; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--surface-2); }
+  @media (max-width: 560px) { .q-card { padding: 24px 18px; } .hint { display: none; } .q-actions { justify-content: center; } }
+
+  .results { padding-top: 34px; }
+  .r-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-bottom: 40px; }
+  @media (max-width: 900px) { .r-hero { grid-template-columns: 1fr; } .r-profile { order: -1; } }
+  .r-compass { padding: 14px 14px 8px; }
+  .legend { text-align: center; padding: 4px 0 6px; }
+  .r-profile h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin-top: 14px; }
+  .axes { display: grid; gap: 16px; margin: 26px 0; }
+  .axis-lbl { display: grid; grid-template-columns: 1fr auto 1fr; font-size: .8rem; color: var(--muted); margin-bottom: 7px; }
+  .axis-lbl span:last-child { text-align: right; }
+  .axis-lbl b { color: var(--text); font-weight: 650; text-transform: uppercase; letter-spacing: .1em; font-size: .74rem; }
+  .axis-track { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #ef4444, #a855f7 50%, #3b82f6); opacity: .9; }
+  .axis-track i { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #0b1020; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px rgba(255,255,255,.3), 0 4px 14px rgba(0,0,0,.5); transition: left 1s cubic-bezier(.2,.8,.2,1); }
+  .r-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .tabs { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; }
+  .tab { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; font-size: .92rem; padding: 10px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+  .tab.on { background: var(--grad); color: #fff; }
+  .panel-intro { max-width: 760px; }
+
+  .rank { display: grid; gap: 10px; }
+  .row { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; transition: border-color .2s; }
+  .row[open] { border-color: var(--border-strong); }
+  .row.top { border-color: var(--pc); box-shadow: 0 0 0 1px var(--pc), 0 18px 50px -24px var(--pc); }
+  .row summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 4px 14px; align-items: center; padding: 16px 18px; cursor: pointer; list-style: none; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row .rk { grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: color-mix(in srgb, var(--pc) 30%, transparent); font-weight: 800; }
+  .row.top .rk { background: var(--pc); }
+  .row .who { display: flex; flex-direction: column; min-width: 0; }
+  .row .nm { font-weight: 650; }
+  .row .sub { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .val { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+  .row .val b { font-size: 1.35rem; font-family: var(--display); }
+  .row .bar { grid-column: 2 / 4; height: 7px; }
+  .lowcov { font-size: .68rem; color: #fbbf24; text-transform: uppercase; letter-spacing: .06em; }
+  .badge { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--muted); vertical-align: 2px; }
+  .badge:empty { display: none; }
+  .row-body { padding: 0 18px 18px 66px; }
+  @media (max-width: 560px) { .row-body { padding-left: 18px; } }
+  .note { background: rgba(255,179,71,.08); border: 1px solid rgba(255,179,71,.25); padding: 10px 12px; border-radius: 10px; font-size: .9rem; }
+  .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 22px; margin-bottom: 12px; }
+  .why h4 { margin: 4px 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .why ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .why li { font-size: .9rem; padding-left: 22px; position: relative; }
+  .why li::before { position: absolute; left: 0; font-weight: 800; }
+  .why li.ok::before { content: '✓'; color: var(--good); }
+  .why li.ko::before { content: '✕'; color: var(--bad); }
+  .why p { grid-column: 1 / -1; margin: 6px 0 0; }
+  .callout { padding: 14px 16px; border-radius: 14px; background: linear-gradient(120deg, rgba(139,108,255,.18), rgba(255,92,138,.12)); border: 1px solid rgba(139,108,255,.35); margin-bottom: 12px; }
+  .callout.soft { background: var(--surface); border-color: var(--border); color: var(--muted); font-size: .9rem; }
+
+  .prov-pick { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; font-weight: 600; }
+  .prov-pick select { font: inherit; font-weight: 600; color: var(--text); background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 10px 40px 10px 16px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; min-width: 240px; }
+  .prov-pick select option { background: #10162b; }
+  .heat-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+  .heat { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 560px; }
+  .heat th, .heat td { padding: 11px 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .heat thead th { font-size: .78rem; letter-spacing: .05em; color: var(--muted); white-space: nowrap; }
+  .heat tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+  .heat td { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .heat td.na { color: var(--faint); }
+  .heat .sw { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 8px; }
+  .disclaimer { margin-top: 30px; text-align: center; }
+  .disclaimer a { color: var(--text); }
+</style>

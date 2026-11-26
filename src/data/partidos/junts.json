@@ -1,0 +1,83 @@
+{
+  "slug": "junts",
+  "nombre": "Junts per Catalunya",
+  "siglas": "JUNTS",
+  "color": "#20c0b2",
+  "candidato": "Míriam Nogueras",
+  "ideologia": "Centroderecha · independentista catalán",
+  "ambito": "autonomico",
+  "confianza": "media",
+  "notaConfianza": "Fuentes discrepan sobre la publicación de su programa; posiciones tomadas de comparativas.",
+  "descripcion": "Independentismo catalán de centroderecha. Pide concierto económico para Cataluña, competencias de inmigración y rebajas fiscales; ha anunciado que no entrará en ningún gobierno español.",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": 90
+  },
+  "areas": {
+    "economia": [
+      "Deducción del 15 % del IRPF por alquiler o hipoteca (hasta 11.630 €/año).",
+      "Eliminar el Impuesto de Sucesiones; IVA exento para autónomos y pymes de menos de 85.000 €."
+    ],
+    "vivienda": [
+      "Desalojo de okupas en 48 horas; rechaza topar alquileres."
+    ],
+    "territorio": [
+      "Concierto económico con Agència Tributària de Catalunya; competencias de inmigración; traspaso de Rodalies."
+    ],
+    "animales": [
+      "Derogar la ley que protege la tauromaquia como patrimonio cultural."
+    ]
+  },
+  "posiciones": {
+    "q01": 1,
+    "q02": -2,
+    "q03": null,
+    "q04": -2,
+    "q05": -1,
+    "q06": -2,
+    "q07": 1,
+    "q08": 0,
+    "q09": 2,
+    "q10": 1,
+    "q11": null,
+    "q12": null,
+    "q13": 1,
+    "q14": -1,
+    "q15": null,
+    "q16": null,
+    "q17": 2,
+    "q18": -2,
+    "q19": -2,
+    "q20": null,
+    "q21": null,
+    "q22": 1,
+    "q23": null,
+    "q24": 1,
+    "q25": null,
+    "q26": null,
+    "q27": 0,
+    "q28": null,
+    "q29": null,
+    "q30": null,
+    "q31": null,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": 1
+  },
+  "fuentes": [
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    },
+    {
+      "titulo": "DatosClaros · Comparador de programas 29N",
+      "url": "https://www.datosclaros.es/comparador-de-programas-29n/"
+    },
+    {
+      "titulo": "ele29n.es · Posiciones de los partidos",
+      "url": "https://ele29n.es/partidos/"
+    }
+  ]
+}

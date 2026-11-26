@@ -1,0 +1,83 @@
+{
+  "slug": "bng",
+  "nombre": "Bloque Nacionalista Galego",
+  "siglas": "BNG",
+  "color": "#75b7e5",
+  "candidato": "Néstor Rego",
+  "ideologia": "Izquierda · nacionalista gallego",
+  "ambito": "autonomico",
+  "confianza": "alta",
+  "descripcion": "Nacionalismo gallego de izquierdas. Programa «Xerais 2026» (91 páginas): jornada de 35 horas, sanidad solo pública, control público de la energía y concierto económico para Galicia.",
+  "programa": {
+    "titulo": "Programa electoral 29N. Xerais 2026",
+    "medidas": null,
+    "paginas": 91
+  },
+  "areas": {
+    "economia": [
+      "Blindar impuestos a grandes fortunas, banca y energéticas; control público gallego de la producción energética."
+    ],
+    "trabajo": [
+      "35 horas sin reducción salarial y avance a 32 h; SMI al 60 %."
+    ],
+    "vivienda": [
+      "Tope a los alquileres por ley; recargo en Sociedades a fondos y SOCIMI; prohibir desahucios de familias vulnerables."
+    ],
+    "servicios": [
+      "Sanidad de gestión exclusivamente pública; suprimir conciertos educativos."
+    ],
+    "territorio": [
+      "Concierto económico propio y más transferencias."
+    ],
+    "exterior": [
+      "Salida de la OTAN; rechazo al aumento del gasto militar."
+    ]
+  },
+  "posiciones": {
+    "q01": -1,
+    "q02": 2,
+    "q03": 2,
+    "q04": 2,
+    "q05": 2,
+    "q06": 2,
+    "q07": -2,
+    "q08": 2,
+    "q09": -2,
+    "q10": null,
+    "q11": 2,
+    "q12": 2,
+    "q13": -2,
+    "q14": 2,
+    "q15": null,
+    "q16": null,
+    "q17": 1,
+    "q18": -2,
+    "q19": null,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": null,
+    "q24": null,
+    "q25": 2,
+    "q26": null,
+    "q27": -2,
+    "q28": null,
+    "q29": null,
+    "q30": -2,
+    "q31": null,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Política Real · Programa del BNG",
+      "url": "https://politicareal.org/elecciones-29n/programas/bng/"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    }
+  ]
+}

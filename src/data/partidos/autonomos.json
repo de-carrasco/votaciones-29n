@@ -1,0 +1,95 @@
+{
+  "slug": "autonomos",
+  "nombre": "Partido Autónomos",
+  "siglas": "AUTÓNOMOS",
+  "color": "#64748b",
+  "candidato": null,
+  "ideologia": "Centro · liberal, defensa del autónomo",
+  "descripcion": "Partido de y para autónomos y pymes, que se define como transversal y profesional. Lema: «Pagas y callas, ¡ahora decide!». Programa de 100 propuestas centrado en fiscalidad, burocracia y protección del trabajador por cuenta propia.",
+  "confianza": "media",
+  "notaConfianza": "Programa leído completo; muchas posiciones del test no aparecen en él.",
+  "programa": {
+    "titulo": "Programa político 2026",
+    "medidas": "100 propuestas",
+    "paginas": null
+  },
+  "areas": {
+    "economia": [
+      "Cuota cero para autónomos con ingresos por debajo del SMI; tarifa plana de 24 meses.",
+      "IVA franquiciado hasta 85.000 € de facturación e IVA de caja real.",
+      "Recorte del 50 % de asesores y cargos de confianza; presupuesto base cero.",
+      "Bonificación del 99 % en Sucesiones y Donaciones en toda España."
+    ],
+    "trabajo": [
+      "Bonificación del 100 % de la cuota empresarial el primer año al contratar al primer asalariado."
+    ],
+    "vivienda": [
+      "Liberar suelo público en desuso para alquiler asequible.",
+      "Desalojo policial en menos de 24 horas en casos de usurpación."
+    ],
+    "pensiones": [
+      "Elegir los 25 mejores años cotizados; jubilación anticipada sin penalización con 40 años cotizados.",
+      "Recuperar las reducciones en IRPF por aportaciones a planes de pensiones."
+    ],
+    "servicios": [
+      "Libertad de elección de centros concertados; tarjeta sanitaria única."
+    ],
+    "inmigracion": [
+      "Visados de trabajo en origen para vacantes reales; expulsión de delincuentes extranjeros multirreincidentes."
+    ],
+    "territorio": [
+      "Eliminar duplicidades autonómicas y garantizar la unidad de mercado."
+    ],
+    "justicia": [
+      "Vocales del CGPJ elegidos por jueces y magistrados."
+    ]
+  },
+  "posiciones": {
+    "q01": 1,
+    "q02": -1,
+    "q03": null,
+    "q04": null,
+    "q05": null,
+    "q06": null,
+    "q07": 1,
+    "q08": null,
+    "q09": 2,
+    "q10": 1,
+    "q11": 1,
+    "q12": null,
+    "q13": 1,
+    "q14": null,
+    "q15": null,
+    "q16": 1,
+    "q17": null,
+    "q18": 1,
+    "q19": null,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": null,
+    "q24": null,
+    "q25": null,
+    "q26": null,
+    "q27": 1,
+    "q28": null,
+    "q29": 2,
+    "q30": null,
+    "q31": null,
+    "q32": -1,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Partido Autónomos · Elecciones generales 2026",
+      "url": "https://partidoautonomos.es/elecciones-generales-2026/"
+    },
+    {
+      "titulo": "DobleLectura · Candidaturas por provincia (BOE 3-nov-2026)",
+      "url": "https://doblelectura.es/elecciones-generales-2026"
+    }
+  ],
+  "ambito": "estatal"
+}

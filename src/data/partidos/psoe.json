@@ -1,0 +1,115 @@
+{
+  "slug": "psoe",
+  "nombre": "Partido Socialista Obrero Español",
+  "siglas": "PSOE",
+  "color": "#e30613",
+  "candidato": "Pedro Sánchez",
+  "ideologia": "Centroizquierda · socialdemócrata",
+  "descripcion": "Partido del Gobierno saliente, concurre con el PSC. Programa de 500 compromisos en 114 páginas, centrado en vivienda pública, prestación por crianza, reducción de jornada y blindaje constitucional de pensiones.",
+  "confianza": "alta",
+  "programa": {
+    "titulo": "La fuerza de la gente. La fuerza de seguir avanzando",
+    "medidas": "500 compromisos",
+    "paginas": 114
+  },
+  "areas": {
+    "economia": [
+      "Tipo máximo del 35 % para rentas del capital superiores a 300.000 €.",
+      "Tasa Tobin del 0,2 % al 0,4 %; más tributación a cotizadas cuyo primer ejecutivo cobre más de 100 veces la mediana de la plantilla.",
+      "Tasas a grandes embarcaciones, vuelos privados y billetes business.",
+      "Asumir parte de los 83.000 M€ de deuda autonómica."
+    ],
+    "trabajo": [
+      "Jornada de 37,5 horas sin pérdida salarial, avanzando hacia 35 h por negociación colectiva.",
+      "Salario mínimo protegido por ley por encima del 60 % del salario medio.",
+      "Registro horario digital y Estatuto del Becario."
+    ],
+    "vivienda": [
+      "Reforma constitucional para que la vivienda sea un derecho fundamental exigible.",
+      "1 % del PIB anual a vivienda; parque estatal de 100.000 viviendas de protección permanente (CASA 47).",
+      "TUCASA: préstamos públicos sin intereses de hasta 50.000 € para la entrada.",
+      "Contratos de alquiler más largos y congelación de rentas por encima de los índices de referencia.",
+      "Impuesto progresivo a fondos y grandes propietarios con pisos vacíos o turísticos."
+    ],
+    "pensiones": [
+      "Blindaje constitucional del sistema público y de la revalorización con el IPC.",
+      "Financiación ligada a la productividad de la automatización y la IA.",
+      "Mantener el año adicional cotizado por hijo."
+    ],
+    "servicios": [
+      "Sanidad en torno al 7 % del PIB, gestión pública directa preferente.",
+      "Plan Sonríe: hasta 200 €/año en dentista; ampliación del Plan VEO.",
+      "Primera consulta de psicología pública en máximo 30 días.",
+      "Matrícula gratuita del primer curso de grado en universidades públicas; Erasmus de hasta 1.500 €/mes."
+    ],
+    "derechos": [
+      "Prestación por crianza para todos los hogares con menores; «Cuenta de Futuro» de 1.000 € al nacer.",
+      "Permiso parental de 4 semanas al 100 % para hijos menores de 8 años.",
+      "Voto desde los 16 años; reconocimiento de las «uniones de amistad»."
+    ],
+    "inmigracion": [
+      "Unidad de Apoyo a la Infancia Migrante y mantener los programas de arraigo.",
+      "Agencia Estatal de Movilidad Humana."
+    ],
+    "energia": [
+      "81 % de electricidad renovable en 2030.",
+      "Mantener el cierre nuclear hasta 2035.",
+      "Fondo Nacional de Resiliencia Climática y Agencia Estatal de Protección Civil."
+    ],
+    "valenciana": [
+      "El programa no menciona el trasvase Tajo-Segura (según iagua)."
+    ]
+  },
+  "posiciones": {
+    "q01": -1,
+    "q02": 1,
+    "q03": 0,
+    "q04": 2,
+    "q05": 2,
+    "q06": 1,
+    "q07": -1,
+    "q08": 1,
+    "q09": 0,
+    "q10": -1,
+    "q11": -1,
+    "q12": 1,
+    "q13": 0,
+    "q14": 1,
+    "q15": -2,
+    "q16": 0,
+    "q17": -1,
+    "q18": -2,
+    "q19": -2,
+    "q20": null,
+    "q21": 1,
+    "q22": -1,
+    "q23": 2,
+    "q24": 2,
+    "q25": 2,
+    "q26": 2,
+    "q27": -1,
+    "q28": 1,
+    "q29": -1,
+    "q30": 0,
+    "q31": 1,
+    "q32": -2,
+    "q33": -1,
+    "q34": -2,
+    "q35": -1
+  },
+  "fuentes": [
+    {
+      "titulo": "Articulo14 · Programa del PSOE para el 29N",
+      "url": "https://www.articulo14.es/politica/programa-electoral-de-psoe-para-las-elecciones-del-29n-propuestas-sobre-vivienda-inmigracion-sanidad-y-pensiones-20261117.html"
+    },
+    {
+      "titulo": "Demócrata · Claves del programa del PSOE",
+      "url": "https://www.democrata.es/elecciones-generales-espana/todas-claves-programa-psoe-29n-100000-viviendas-ayudas-por-hijo-nuevos-impuestos/"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    }
+  ],
+  "ambito": "estatal"
+}

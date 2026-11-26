@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/paths';
+---
+<Base title="Página no encontrada">
+  <section><div class="wrap narrow" style="text-align:center;padding:60px 20px">
+    <h1><span class="grad-text">404</span></h1>
+    <p class="muted">Esta página no existe. Quizá buscabas el test.</p>
+    <a class="btn btn-primary" href={u('test/')}>Ir al test →</a>
+  </div></section>
+</Base>

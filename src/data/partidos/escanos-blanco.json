@@ -1,0 +1,24 @@
+{
+  "slug": "escanos-blanco",
+  "nombre": "Escaños en Blanco para Dejar Escaños Vacíos",
+  "siglas": "EB",
+  "color": "#e5e7eb",
+  "candidato": null,
+  "ideologia": "Protesta · escaño vacío",
+  "ambito": "estatal",
+  "confianza": "sin-datos",
+  "descripcion": "Candidatura proclamada al Congreso. No se ha analizado su programa, así que no entra en el cálculo de afinidad.",
+  "programa": {
+    "titulo": null,
+    "medidas": null,
+    "paginas": null
+  },
+  "areas": {},
+  "posiciones": {},
+  "fuentes": [
+    {
+      "titulo": "DobleLectura · Candidaturas por provincia (BOE 3-nov-2026)",
+      "url": "https://doblelectura.es/elecciones-generales-2026"
+    }
+  ]
+}

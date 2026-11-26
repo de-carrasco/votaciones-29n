@@ -1,0 +1,88 @@
+{
+  "slug": "pacma",
+  "nombre": "Partido Animalista con el Medio Ambiente",
+  "siglas": "PACMA",
+  "color": "#00a19a",
+  "candidato": "Asier Esparza",
+  "ideologia": "Animalista · ecologista",
+  "descripcion": "«El único partido político en España que lucha por los derechos de todos los animales». Su programa se organiza en tres compromisos: animales, medio ambiente y personas.",
+  "confianza": "media",
+  "notaConfianza": "Programa muy centrado en animales y medio ambiente: tiene poca posición explícita en el resto de temas, así que su afinidad se calcula sobre pocas preguntas.",
+  "programa": {
+    "titulo": "Programa electoral 29N",
+    "medidas": "3 compromisos: animales, medio ambiente y personas",
+    "paginas": null
+  },
+  "areas": {
+    "animales": [
+      "Ley de bienestar animal sin exclusiones (incluidos perros de caza).",
+      "Prohibir la caza deportiva y los espectáculos con animales; derogar la protección de la tauromaquia.",
+      "Proteger a la infancia de la tauromaquia y la caza.",
+      "IVA veterinario del 21 % al 4 %; clínicas veterinarias como centros sanitarios."
+    ],
+    "energia": [
+      "No a las macrogranjas.",
+      "Proteger la fauna silvestre frente a las infraestructuras humanas."
+    ],
+    "vivienda": [
+      "Mayor parque de vivienda social para compra y alquiler."
+    ],
+    "inmigracion": [
+      "Apartado específico «Por las personas migrantes»."
+    ],
+    "instituciones": [
+      "Democracia participativa: reforma de la Iniciativa Legislativa Popular."
+    ],
+    "servicios": [
+      "«Defensa firme de lo público, especialmente de la sanidad y la educación»."
+    ]
+  },
+  "posiciones": {
+    "q01": null,
+    "q02": null,
+    "q03": null,
+    "q04": null,
+    "q05": null,
+    "q06": null,
+    "q07": -1,
+    "q08": null,
+    "q09": null,
+    "q10": null,
+    "q11": null,
+    "q12": 1,
+    "q13": null,
+    "q14": 1,
+    "q15": -1,
+    "q16": null,
+    "q17": null,
+    "q18": null,
+    "q19": null,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": 2,
+    "q24": null,
+    "q25": null,
+    "q26": null,
+    "q27": null,
+    "q28": null,
+    "q29": null,
+    "q30": null,
+    "q31": null,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": 2
+  },
+  "fuentes": [
+    {
+      "titulo": "PACMA · Programa electoral 29N (PDF)",
+      "url": "https://pacma.es/wp-content/uploads/2026/11/PE_GENERALES_29N26.pdf"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    }
+  ],
+  "ambito": "estatal"
+}

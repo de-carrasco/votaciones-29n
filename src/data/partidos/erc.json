@@ -1,0 +1,93 @@
+{
+  "slug": "erc",
+  "nombre": "Esquerra Republicana de Catalunya",
+  "siglas": "ERC",
+  "color": "#f5a623",
+  "candidato": "Gabriel Rufián",
+  "ideologia": "Izquierda · independentista catalán",
+  "ambito": "autonomico",
+  "confianza": "alta",
+  "descripcion": "Independentismo catalán de izquierdas. Programa «Pel país. Per la gent. Pel futur.» (48 páginas): referéndum pactado, financiación singular para Cataluña y más fiscalidad sobre grandes fortunas.",
+  "programa": {
+    "titulo": "Pel país. Per la gent. Pel futur.",
+    "medidas": null,
+    "paginas": 48
+  },
+  "areas": {
+    "economia": [
+      "Impuesto a grandes fortunas permanente, con tramo desde 100 M€.",
+      "Tipo máximo de ganancias de capital del 30 % al 35 %; bajar el IRPF del trabajo por debajo de 35.000 €."
+    ],
+    "trabajo": [
+      "Jornada de 37,5 horas sin rebaja salarial; SMI al 60 % del salario medio."
+    ],
+    "vivienda": [
+      "Competencias de alquiler para la Generalitat; más IVA/ITP para viviendas que no sean residencia habitual.",
+      "1,5 % del PIB para vivienda y traspaso de los pisos de la SAREB."
+    ],
+    "territorio": [
+      "Referéndum de autodeterminación negociado con mediación internacional.",
+      "Financiación singular y condonación de más de 17.100 M€ del FLA; traspaso de Rodalies."
+    ],
+    "energia": [
+      "Reducción de CO2 del 65 % en 2030 y del 95 % en 2040."
+    ],
+    "justicia": [
+      "Derogar la «ley mordaza»."
+    ],
+    "exterior": [
+      "Embargo completo de armas a Israel."
+    ]
+  },
+  "posiciones": {
+    "q01": -1,
+    "q02": 2,
+    "q03": null,
+    "q04": 2,
+    "q05": 2,
+    "q06": 2,
+    "q07": null,
+    "q08": 1,
+    "q09": -1,
+    "q10": -1,
+    "q11": null,
+    "q12": null,
+    "q13": null,
+    "q14": 1,
+    "q15": -2,
+    "q16": null,
+    "q17": 2,
+    "q18": -2,
+    "q19": -2,
+    "q20": null,
+    "q21": 1,
+    "q22": -1,
+    "q23": 2,
+    "q24": 2,
+    "q25": null,
+    "q26": null,
+    "q27": 0,
+    "q28": 2,
+    "q29": null,
+    "q30": -1,
+    "q31": 2,
+    "q32": null,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Política Real · Programa de ERC",
+      "url": "https://politicareal.org/elecciones-29n/programas/erc/"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    },
+    {
+      "titulo": "ele29n.es · Posiciones de los partidos",
+      "url": "https://ele29n.es/partidos/"
+    }
+  ]
+}

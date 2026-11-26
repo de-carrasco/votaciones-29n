@@ -1,0 +1,106 @@
+{
+  "slug": "salf",
+  "nombre": "Se Acabó La Fiesta",
+  "siglas": "SALF",
+  "color": "#f2b705",
+  "candidato": "Luis Alvise Pérez",
+  "ideologia": "Derecha populista · antiestablishment",
+  "descripcion": "Partido de Luis Alvise Pérez. «Contrato Electoral Simplificado» (40 páginas): mínimo exento de 35.000 € en el IRPF, fin de la cuota de autónomos, mano dura en seguridad e inmigración, adelgazamiento del Estado y referéndum para renegociar la relación con la UE.",
+  "confianza": "alta",
+  "programa": {
+    "titulo": "Contrato Electoral Simplificado",
+    "medidas": "35 medidas",
+    "paginas": 40
+  },
+  "areas": {
+    "economia": [
+      "Mínimo exento del IRPF de 35.000 € en 2030 (15.000 € en 2027); +5.000 € por hijo.",
+      "Sociedades del 25 % al 20 % (15 % si se reinvierte); suprimir Sucesiones, Donaciones, Patrimonio y el IBI.",
+      "IVA de luz y agua al 4 %, condicionado a déficit cero en 2030; tres quintos del Congreso para subir impuestos.",
+      "Eliminar la cuota de autónomos e implantar el IVA de caja."
+    ],
+    "trabajo": [
+      "Contrato único indefinido con indemnización creciente y «mochila austriaca» del 1,53 %."
+    ],
+    "vivienda": [
+      "Primera vivienda «un 35 % más barata»: ITP y AJD al 0 % y devolución del IVA.",
+      "Desalojo policial de okupas en 48 h; lanzamiento del inquilino moroso en 30 días.",
+      "Suelo de la Sareb y del Estado a concurso: 100.000 viviendas protegidas en 2030; aval del 20 % para menores de 40."
+    ],
+    "pensiones": [
+      "Revalorización con el IPC con rango constitucional; pensión mínima de 1.000 € con 35 años cotizados.",
+      "Para menores de 45: cuenta individual obligatoria del 2 % del salario."
+    ],
+    "servicios": [
+      "Plazos máximos (60 días cirugía, 30 especialista); si se incumplen, el paciente elige centro público o privado.",
+      "Cheque escolar para pública, concertada y privada; derecho a estudiar en castellano en toda España."
+    ],
+    "inmigracion": [
+      "Expulsiones en 48 horas; derogar la regularización de 2026 y prohibir las masivas.",
+      "Visado solo con contrato y cupo anual votado en el Congreso; 5 años de residencia legal para prestaciones."
+    ],
+    "justicia": [
+      "Macrocárcel de máxima seguridad; prisión permanente revisable por violación a menores.",
+      "Corrupción imprescriptible; jueces eligen el CGPJ; prohibir amnistías en la Constitución."
+    ],
+    "instituciones": [
+      "Gobierno de 10 ministerios; suprimir Senado, Tribunal Constitucional y aforamientos."
+    ],
+    "exterior": [
+      "Referéndum para renegociar la relación con la UE y, si Bruselas se niega, de salida.",
+      "Veto a Mercosur, al recorte de la PAC y al Pacto Verde; servicio militar voluntario remunerado."
+    ]
+  },
+  "posiciones": {
+    "q01": 2,
+    "q02": -2,
+    "q03": -2,
+    "q04": null,
+    "q05": null,
+    "q06": null,
+    "q07": 2,
+    "q08": null,
+    "q09": 2,
+    "q10": 1,
+    "q11": null,
+    "q12": -1,
+    "q13": 2,
+    "q14": -2,
+    "q15": 1,
+    "q16": 2,
+    "q17": null,
+    "q18": null,
+    "q19": 2,
+    "q20": null,
+    "q21": null,
+    "q22": null,
+    "q23": -1,
+    "q24": -2,
+    "q25": -1,
+    "q26": null,
+    "q27": 2,
+    "q28": null,
+    "q29": 2,
+    "q30": 1,
+    "q31": null,
+    "q32": 2,
+    "q33": null,
+    "q34": null,
+    "q35": null
+  },
+  "fuentes": [
+    {
+      "titulo": "Política Real · Contrato Electoral de SALF",
+      "url": "https://politicareal.org/elecciones-29n/programas/se-acabo-la-fiesta/"
+    },
+    {
+      "titulo": "29nov.es · SALF",
+      "url": "https://29nov.es/partidos/salf"
+    },
+    {
+      "titulo": "Electomanía · Comparativa de programas 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    }
+  ],
+  "ambito": "estatal"
+}

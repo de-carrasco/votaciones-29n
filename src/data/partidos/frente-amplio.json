@@ -1,0 +1,112 @@
+{
+  "slug": "frente-amplio",
+  "nombre": "Frente Amplio",
+  "siglas": "FA",
+  "color": "#e5007e",
+  "candidato": "Ada Colau",
+  "ideologia": "Izquierda · ecosocialista, federalista",
+  "descripcion": "Sucesor de Sumar: alianza de Movimiento Sumar, Izquierda Unida, Más Madrid y Comuns. Lema «Un voto como una casa». Programa de 151 páginas en 18 bloques centrado en vivienda, jornada de 32 horas y reforma fiscal.",
+  "confianza": "alta",
+  "programa": {
+    "titulo": "Un voto como una casa",
+    "medidas": "18 bloques",
+    "paginas": 151
+  },
+  "areas": {
+    "economia": [
+      "Impuesto del 3 % a patrimonios de más de 50 M€ («tasa Zucman»).",
+      "Tipo mínimo real del 20 % en Sociedades.",
+      "Impuesto del 10 % sobre el valor de los pisos de empresas y de particulares con más de 3 viviendas (más de 800.000 €)."
+    ],
+    "trabajo": [
+      "Jornada máxima de 32 horas sin bajar el sueldo.",
+      "Salario mínimo equivalente al 60 % del salario medio."
+    ],
+    "vivienda": [
+      "1,5 millones de viviendas públicas en 12 años; 1 % del PIB anual (≈17.000 M€).",
+      "Alquiler público máximo de 600 € en 80 m² y nunca más del 25 % de los ingresos.",
+      "Tope legal al alquiler en zonas tensionadas con rebaja adicional del 30 % en grandes ciudades.",
+      "Expropiación a grandes tenedores de más de 1.000 viviendas; prohibir la compra especulativa.",
+      "Extinguir en 3 años las licencias turísticas en zonas tensionadas."
+    ],
+    "pensiones": [
+      "Jubilación a los 65 y a los 60 en oficios penosos.",
+      "Ninguna pensión inferior al SMI; revalorización automática con el IPC."
+    ],
+    "servicios": [
+      "Sanidad pública al 8 % del PIB y 25 % del presupuesto a Atención Primaria.",
+      "Gestión pública directa como norma: derogar la ley de 1997; integrar MUFACE en el sistema público.",
+      "Comedor escolar gratuito en infantil y primaria pública."
+    ],
+    "inmigracion": [
+      "Culminar la regularización de 2026 y crear una vía permanente de regularización.",
+      "Cerrar los CIE y derogar el «rechazo en frontera»; Ley integral contra el racismo."
+    ],
+    "territorio": [
+      "«Derecho a decidir» y lectura federal de la Constitución; Estado republicano federal y plurinacional.",
+      "Nuevo sistema de financiación autonómica y ley de plurilingüismo."
+    ],
+    "derechos": [
+      "Aborto como derecho en la Constitución.",
+      "Prestación de 200 €/mes por menor."
+    ],
+    "exterior": [
+      "Embargo de armas a Israel; rechazo al aumento del gasto en defensa."
+    ],
+    "animales": [
+      "Derogar la ley que protege la tauromaquia como patrimonio cultural."
+    ]
+  },
+  "posiciones": {
+    "q01": -2,
+    "q02": 2,
+    "q03": 1,
+    "q04": 2,
+    "q05": 2,
+    "q06": 2,
+    "q07": -2,
+    "q08": 2,
+    "q09": -2,
+    "q10": -2,
+    "q11": 2,
+    "q12": 2,
+    "q13": -2,
+    "q14": 2,
+    "q15": -2,
+    "q16": -2,
+    "q17": 1,
+    "q18": -2,
+    "q19": -2,
+    "q20": null,
+    "q21": 1,
+    "q22": -2,
+    "q23": 2,
+    "q24": 2,
+    "q25": 2,
+    "q26": 2,
+    "q27": -2,
+    "q28": 2,
+    "q29": -2,
+    "q30": -2,
+    "q31": 2,
+    "q32": -2,
+    "q33": 1,
+    "q34": -2,
+    "q35": 1
+  },
+  "fuentes": [
+    {
+      "titulo": "Articulo14 · Programa de Frente Amplio",
+      "url": "https://www.articulo14.es/politica/programa-electoral-de-frente-amplio-para-las-elecciones-del-29n-propuestas-sobre-vivienda-inmigracion-sanidad-y-pensiones-20261117.html"
+    },
+    {
+      "titulo": "Ara · El Frente Amplio recupera el «derecho a decidir»",
+      "url": "https://en.ara.cat/politics/the-broad-front-recovers-the-right-to-decide-and-proposes-federal-reading-of-the-constitution_1_5912226.html"
+    },
+    {
+      "titulo": "Demócrata · Reforma fiscal de Frente Amplio",
+      "url": "https://www.democrata.es/elecciones-generales-espana/frente-amplio-programa-electoral-reforma-fiscal-servicios-publicos-vivienda/"
+    }
+  ],
+  "ambito": "estatal"
+}

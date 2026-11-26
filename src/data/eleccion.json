@@ -1,0 +1,50 @@
+{
+  "nombre": "Elecciones generales 2026",
+  "fecha": "2026-11-29",
+  "fechaTexto": "domingo 29 de noviembre de 2026",
+  "actualizado": "2026-11-26",
+  "fuentes": [
+    {
+      "titulo": "DobleLectura · Candidaturas al Congreso por provincia (BOE 3-nov-2026)",
+      "url": "https://doblelectura.es/elecciones-generales-2026"
+    },
+    {
+      "titulo": "El Debate · Candidaturas de la Comunitat Valenciana (BOE 3-nov-2026)",
+      "url": "https://www.eldebate.com/espana/comunidad-valenciana/20261103/elecciones-generales-29n-candidaturas-completas-todos-partidos-valencia-alicante-castellon_476815.html"
+    },
+    {
+      "titulo": "Wikipedia · Candidaturas proclamadas para las elecciones generales de 2026",
+      "url": "https://es.wikipedia.org/wiki/Anexo:Candidaturas_proclamadas_para_las_elecciones_generales_de_Espa%C3%B1a_de_2026"
+    },
+    {
+      "titulo": "El Diario de Madrid · Comparativa de programas 29N",
+      "url": "https://www.eldiariodemadrid.es/politica/programas-electorales-29n-comparativa-psoe-pp-vox-frente-amplio-sergio-escorial-martin/20261125145131147960.html"
+    },
+    {
+      "titulo": "DatosClaros · Comparador de programas 29N",
+      "url": "https://www.datosclaros.es/comparador-de-programas-29n/"
+    },
+    {
+      "titulo": "Electomanía · Programas electorales 29N",
+      "url": "https://electomania.es/programas-electorales-29n-comparativa/"
+    },
+    {
+      "titulo": "Política Real · Programas 29N",
+      "url": "https://politicareal.org/elecciones-29n/programas/"
+    },
+    {
+      "titulo": "29nov.es · Los partidos y sus programas",
+      "url": "https://29nov.es/partidos"
+    },
+    {
+      "titulo": "ele29n.es · Posiciones de los partidos",
+      "url": "https://ele29n.es/partidos/"
+    },
+    {
+      "titulo": "Política Electoral · Generales 2026",
+      "url": "https://www.politicaelectoral.com/en/espana/generales-2026/nacional"
+    }
+  ],
+  "escanos": 350,
+  "mayoria": 176
+}
